@@ -21,13 +21,13 @@ const Header = () => {
         setIsServicesOpen(false);
       }
     }
-    if (isServicesOpen) {
+    if (isServicesOpen && !isMenuOpen) {
       document.addEventListener('mousedown', handleClickOutside);
     } else {
       document.removeEventListener('mousedown', handleClickOutside);
     }
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isServicesOpen]);
+  }, [isServicesOpen, isMenuOpen]);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -52,19 +52,20 @@ const Header = () => {
           </div>
           <nav className="hidden md:flex space-x-8 items-center">
             <Link to="/" className="text-blue-600 font-medium hover:underline underline-offset-4 transition">Home</Link>
-            <div className="relative group">
-              <button className="text-gray-600 hover:text-blue-600 font-medium transition flex items-center">
+            <div className="relative">
+              <button type="button" ref={buttonRef} onClick={() => setIsServicesOpen(open => !open)} onKeyDown={(event) => { if (event.key === "Escape") setIsServicesOpen(false); }} aria-expanded={isServicesOpen} aria-controls="desktop-services-menu" className="text-gray-600 hover:text-blue-600 font-medium transition flex items-center">
                 Services
                 <svg className="ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
-              <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+              <div id="desktop-services-menu" ref={dropdownRef} hidden={!isServicesOpen} onKeyDown={(event) => { if (event.key === "Escape") { setIsServicesOpen(false); buttonRef.current?.focus(); } }} className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
                 <div className="py-2">
-                  <Link to="/services/itr" className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">ITR Filing</Link>
-                  <Link to="/services/gst" className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">GST Services</Link>
-                  <Link to="/services/tds" className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">TDS/TCS Compliance</Link>
-                  <Link to="/services/notice" className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Notice Handling</Link>
+                  <Link to="/services/itr" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">ITR Filing</Link>
+                  <Link to="/services/gst" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">GST Services</Link>
+                  <Link to="/services/tds" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">TDS/TCS Compliance</Link>
+                  <Link to="/services/notice" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Notice Handling</Link>
+                  <Link to="/services/tax-planning" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Tax Planning</Link>
                 </div>
               </div>
             </div>
@@ -81,7 +82,7 @@ const Header = () => {
           <button 
             className="md:hidden focus:outline-none"
             onClick={toggleMenu}
-            aria-label="Toggle menu"
+            aria-label="Toggle menu" aria-expanded={isMenuOpen} aria-controls="mobile-navigation"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               {isMenuOpen ? (
@@ -95,9 +96,9 @@ const Header = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden fixed inset-0 z-40 flex justify-end">
+          <div id="mobile-navigation" className="md:hidden fixed inset-0 z-40 flex justify-end">
             <div className="absolute inset-0 bg-black bg-opacity-20 backdrop-blur-sm transition-opacity animate-fade-in" onClick={toggleMenu}></div>
-            <div className="relative mt-0 bg-white rounded-l-2xl shadow-2xl p-6 w-4/5 max-w-xs h-full animate-slide-in-right flex flex-col">
+            <div className="relative mt-0 bg-white rounded-l-2xl shadow-2xl p-6 w-4/5 max-w-xs h-full overflow-y-auto animate-slide-in-right flex flex-col">
               <nav className="flex flex-col space-y-4">
                 <button 
                   onClick={() => handleNavigation('/')} 
@@ -106,11 +107,20 @@ const Header = () => {
                   Home
                 </button>
                 <button 
-                  onClick={() => handleNavigation('/services/itr')} 
+                  onClick={() => setIsServicesOpen(open => !open)} aria-expanded={isServicesOpen} aria-controls="mobile-services-menu"
                   className="text-left px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg font-medium transition"
                 >
                   Services
                 </button>
+                {isServicesOpen && (
+                  <div id="mobile-services-menu" className="flex flex-col pl-4 gap-2">
+                    <button onClick={() => handleNavigation("/services/itr")} className="text-left px-4 py-2">ITR Filing</button>
+                    <button onClick={() => handleNavigation("/services/gst")} className="text-left px-4 py-2">GST Services</button>
+                    <button onClick={() => handleNavigation("/services/tds")} className="text-left px-4 py-2">TDS/TCS Compliance</button>
+                    <button onClick={() => handleNavigation("/services/notice")} className="text-left px-4 py-2">Notice Handling</button>
+                    <button onClick={() => handleNavigation("/services/tax-planning")} className="text-left px-4 py-2">Tax Planning</button>
+                  </div>
+                )}
                 <button 
                   onClick={() => handleNavigation('/resources')} 
                   className="text-left px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg font-medium transition"
