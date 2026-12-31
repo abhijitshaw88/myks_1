@@ -1,218 +1,34 @@
-import { useState } from 'react';
-import { env } from '../../config/env';
-import { WHATSAPP_NUMBER, WHATSAPP_ENQUIRY_URL } from '../../config/brand';
-
-const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: ''
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error', null
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (isSubmitting) return;
-    if (["127.0.0.1","localhost"].includes(window.location.hostname)) { setSubmitStatus("preview"); return; }
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    try {
-      const response = await fetch(`${env.api_base_url}/email`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData)
-      });
-
-      if (response.ok) {
-        setSubmitStatus('success');
-        // Reset form
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          message: ''
-        });
-      } else {
-        setSubmitStatus('error');
-      }
-    } catch (error) {
-      console.error('Error occurred:', error);
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  return (
-    <section id="contact" className="py-20 bg-gray-50">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold text-gray-800 mb-4">Contact Us</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">Get in touch with us for any queries or to schedule a consultation.</p>
-        </div>
-
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-white rounded-xl shadow-lg p-8">
-            {/* Success Message */}
-            {submitStatus === 'success' && (
-              <div className="mb-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
-                <p className="font-medium">Thank you for your message!</p>
-                <p>We have received your inquiry and will get back to you soon.</p>
-              </div>
-            )}
-
-            {/* Error Message */}
-            {submitStatus === 'error' && (
-              <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
-                <p className="font-medium">Something went wrong!</p>
-                <p>Please try again or contact us directly at info@myks.co.in</p>
-              </div>
-            )}
-
-            {submitStatus === "preview" && <p role="status" className="p-4 mb-4 border rounded-lg bg-amber-50">Local preview only. No enquiry has been sent.</p>}
-            <p className="mb-5 text-sm text-slate-600">Use this form for a brief enquiry. Do not include OTPs, passwords, full tax identifiers, bank credentials or confidential tax records. Your enquiry details are sent to our contact service when submitted on the live site.</p>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name" maxLength={100}
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    disabled={isSubmitting}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
-                    placeholder="Enter your full name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email" maxLength={254}
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    disabled={isSubmitting}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
-                    placeholder="Enter your email"
-                  />
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                    Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone" maxLength={20}
-                    value={formData.phone}
-                    onChange={handleChange}
-                    required
-                    disabled={isSubmitting}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
-                    placeholder="Enter your phone number"
-                  />
-                </div>
-
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                  Message *
-                </label>
-                <textarea
-                  id="message"
-                  name="message" maxLength={1500}
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  disabled={isSubmitting}
-                  rows="4"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
-                  placeholder="Please describe your requirements or any questions you have..."
-                ></textarea>
-              </div>
-
-              <div className="text-center">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className={`px-8 py-3 rounded-lg font-medium transition shadow-md ${
-                    isSubmitting
-                      ? 'bg-gray-400 text-white cursor-not-allowed'
-                      : 'bg-blue-600 hover:bg-blue-700 text-white'
-                  }`}
-                >
-                  {isSubmitting ? (
-                    <span className="flex items-center justify-center">
-                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      Sending...
-                    </span>
-                  ) : (
-                    'Send Message'
-                  )}
-                </button>
-              </div>
-            </form>
-
-            {/* Contact Information */}
-            <div className="mt-12 pt-8 border-t border-gray-200">
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-                <div>
-                  <div className="text-blue-600 text-2xl mb-2">📞</div>
-                  <h3 className="font-semibold text-gray-800 mb-2">Phone</h3>
-                  <p className="text-gray-600">033 3595 6974</p>
-                </div>
-                <div>
-                  <div aria-hidden="true" className="text-green-700 text-2xl mb-2">💬</div>
-                  <h3 className="font-semibold text-gray-800 mb-2">WhatsApp</h3>
-                  <a href={WHATSAPP_ENQUIRY_URL} target="_blank" rel="noopener noreferrer" className="text-green-700 font-medium hover:underline">{WHATSAPP_NUMBER}</a>
-                </div>
-                <div>
-                  <div className="text-blue-600 text-2xl mb-2">📧</div>
-                  <h3 className="font-semibold text-gray-800 mb-2">Email</h3>
-                  <p className="text-gray-600">info@myks.co.in</p>
-                </div>
-                <div>
-                  <div className="text-blue-600 text-2xl mb-2">📍</div>
-                  <h3 className="font-semibold text-gray-800 mb-2">Location</h3>
-                  <p className="text-gray-600">Kolkata, West Bengal, India</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default Contact;
+import {useState,useRef} from 'react';
+import {useSearchParams} from 'react-router-dom';
+import {env} from '../../config/env';
+import {WHATSAPP_NUMBER,WHATSAPP_ENQUIRY_URL} from '../../config/brand';
+import SEO from '../SEO';
+import {PageIntro} from '../services/ServiceCatalog';
+const services=['Income Tax Return Filing','GST Registration & Filing','TDS / TCS Compliance','Tax Planning & Advisory','Tax Notice & Assessment Assistance','Corporate Tie-up','myKarBook','Other'];
+const empty=()=>({name:'',email:'',phone:'',message:''});
+export default function Contact(){
+ const [params]=useSearchParams();
+ const [service,setService]=useState(()=>String(params.get('service')||'').replace(/[\r\n]/g,' ').trim().slice(0,120));
+ const [form,setForm]=useState(empty),[busy,setBusy]=useState(false),[status,setStatus]=useState(null);const sending=useRef(false);
+ const set=(k,v)=>setForm(f=>({...f,[k]:v}));
+ async function submit(e){
+  e.preventDefault();if(sending.current)return;
+  if(['127.0.0.1','localhost'].includes(window.location.hostname)){setStatus({kind:'preview',text:'Local preview only. No enquiry has been sent.'});return;}
+  const trimmed=Object.fromEntries(Object.entries(form).map(([k,v])=>[k,v.trim()]));
+  if(!trimmed.name||!trimmed.email||!trimmed.phone||!trimmed.message||!service||!/^[+\d()\s-]{7,20}$/.test(trimmed.phone)){setStatus({kind:'error',text:'Please enter a valid name, email, phone, service and message.'});return;}
+  sending.current=true;setBusy(true);setStatus(null);const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
+  try{const response=await fetch(env.api_base_url+'/email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...trimmed,message:'Service: '+service+'\n\n'+trimmed.message}),signal:controller.signal});
+  if(!response.ok)throw Error('Request failed');setStatus({kind:'success',text:'Your enquiry has been received by the contact service.'});setForm(empty());}
+  catch{setStatus({kind:'error',text:'The enquiry could not be confirmed. Please contact us directly by email or WhatsApp.'});}
+  finally{clearTimeout(timeout);sending.current=false;setBusy(false)}
+ }
+ const choices=service&&!services.includes(service)?[service,...services]:services;
+ return <div className="brand-home"><SEO title="Contact myKarSahayak | Discuss Your Tax Requirements" description="Enquire about income tax, GST, TDS, tax planning, notice assistance and corporate compliance services." url="https://myks.co.in/contact"/><PageIntro kicker="GET IN TOUCH" title="Let’s discuss your next step." description="Share a brief explanation of your requirements. We’ll discuss the scope, applicable period, documents and professional fees before work begins." art="contact" points={['Brief enquiry','Confirm scope','Agree next steps']} actions={<a href="#contact-form" className="brand-primary">Send an enquiry →</a>}/>
+ <section className="brand-section service-zone" id="contact"><div className="brand-wrap contact-layout">
+ <div className="brand-service contact-form-card" id="contact-form"><p className="brand-kicker">REQUEST A CONSULTATION</p><h2 className="text-2xl font-bold mb-3">Tell us how we can help.</h2><p>Required fields are marked *. Please do not include passwords, OTPs, full tax identifiers, bank credentials or confidential documents.</p>
+ {status&&<p role="status" className={'contact-status '+status.kind}>{status.text}</p>}
+ <form className="contact-form" onSubmit={submit}><div className="contact-fields"><label>Full name *<input required maxLength={100} value={form.name} onChange={e=>set('name',e.target.value)} autoComplete="name" disabled={busy}/></label><label>Email *<input type="email" required maxLength={254} value={form.email} onChange={e=>set('email',e.target.value)} autoComplete="email" disabled={busy}/></label><label>Phone *<input type="tel" required maxLength={20} value={form.phone} onChange={e=>set('phone',e.target.value)} autoComplete="tel" disabled={busy}/></label><label>Service *<select required value={service} onChange={e=>setService(e.target.value)} disabled={busy}><option value="">Select your service</option>{choices.map(s=><option key={s}>{s}</option>)}</select></label></div><label>Brief requirements *<textarea required maxLength={1500} rows="5" value={form.message} onChange={e=>set('message',e.target.value)} disabled={busy} placeholder="Example: GST registration or income tax return for the relevant year"/></label>
+ <small>On the live website, this form sends your enquiry details to our contact service for follow-up. For sensitive records, agree a suitable secure document-sharing method.</small><button type="submit" disabled={busy} className="brand-primary">{busy?'Sending…':'Send enquiry →'}</button></form></div>
+ <aside className="contact-side"><div className="contact-channel"><p className="brand-kicker">CONTACT DIRECTLY</p><h2>We're here to help.</h2><a href="tel:03335956974"><b>Phone</b><span>033 3595 6974</span></a><a href="mailto:info@myks.co.in"><b>Email</b><span>info@myks.co.in</span></a><a href={WHATSAPP_ENQUIRY_URL} target="_blank" rel="noopener noreferrer"><b>WhatsApp</b><span>{WHATSAPP_NUMBER} ↗</span></a><div><b>Location</b><span>Kolkata, West Bengal, India</span></div></div><div className="brand-service color-card"><p className="brand-kicker">WHAT HAPPENS NEXT</p><h3>Three steps</h3><ul className="service-bullets"><li>Discuss your requirements</li><li>Confirm service scope, documents and fee</li><li>Proceed only after agreement</li></ul></div></aside>
+ </div></section></div>
+}

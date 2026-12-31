@@ -1,0 +1,14 @@
+/* Glass effect sits on a separate layer so the fixed mobile drawer retains its viewport. */
+.site-header{isolation:isolate;color:#122542;background:transparent;border-bottom:1px solid rgba(15,45,71,.12);box-shadow:0 5px 24px rgba(9,37,74,.07)}
+.site-header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(250,253,252,.97);pointer-events:none}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){.site-header::before{background:rgba(248,252,250,.84);-webkit-backdrop-filter:blur(16px) saturate(145%);backdrop-filter:blur(16px) saturate(145%)}}
+.site-desktop-nav{gap:clamp(12px,1.35vw,24px)}
+.site-desktop-nav>a,.site-desktop-nav>div>button{color:#31435a;border-radius:8px;padding:8px 3px;text-decoration:none;transition:color .18s ease,background-color .18s ease}
+.site-desktop-nav>a:hover,.site-desktop-nav>div>button:hover{color:#17613d}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid #17613d;outline-offset:4px}
+.footer-brand{display:inline-flex;align-items:center;max-width:100%;margin-bottom:18px;padding:9px 13px;background:#f5faf8;border:1px solid #e3eeea;border-radius:12px}
+.footer-brand img{width:min(210px,100%);height:auto;object-fit:contain}
+.footer-brand:focus-visible{outline:2px solid #ffad55;outline-offset:4px}
+@media(max-width:500px){.site-header{box-shadow:0 3px 14px rgba(9,37,74,.06)}}
+@media(prefers-reduced-motion:reduce){.site-desktop-nav>a,.site-desktop-nav>div>button{transition:none}}
+.site-desktop-nav>a[aria-current=page],.site-desktop-nav>div>button[data-section-active=true]{color:#17613d;font-weight:650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}

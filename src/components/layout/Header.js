@@ -1,11 +1,13 @@
 import { useState, useRef, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import InstallAppButton from './InstallAppButton';
+import './siteNavigation.css';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const navigate = useNavigate();
+  const {pathname} = useLocation();
   const dropdownRef = useRef(null);
   const buttonRef = useRef(null);
 
@@ -41,16 +43,16 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm transition-colors duration-300">
+    <header className="site-header sticky top-0 z-50">
       <div className="container mx-auto px-2 sm:px-6 py-3">
         <div className="flex items-center justify-between gap-2">
           <Link to="/" className="flex items-center gap-2 shrink-0 text-sm sm:text-xl font-bold text-[#09254a]" aria-label="myKarSahayak home">
             <img src="/mykarsahayak-wordmark.png" alt="" width="210" height="46" className="w-[154px] sm:w-[210px] h-auto object-contain" />
           </Link>
-          <nav className="hidden xl:flex gap-5 items-center text-sm">
-            <Link to="/" className="text-blue-600 font-medium hover:underline underline-offset-4 transition">Home</Link>
+          <nav className="site-desktop-nav hidden xl:flex gap-5 items-center text-sm">
+            <Link to="/" aria-current={pathname === "/" ? "page" : undefined} className="text-blue-600 font-medium hover:underline underline-offset-4 transition">Home</Link>
             <div className="relative">
-              <button type="button" ref={buttonRef} onClick={() => setIsServicesOpen(open => !open)} onKeyDown={(event) => { if (event.key === "Escape") setIsServicesOpen(false); }} aria-expanded={isServicesOpen} aria-controls="desktop-services-menu" className="text-gray-600 hover:text-blue-600 font-medium transition flex items-center">
+              <button type="button" ref={buttonRef} onClick={() => setIsServicesOpen(open => !open)} onKeyDown={(event) => { if (event.key === "Escape") setIsServicesOpen(false); }} aria-expanded={isServicesOpen} aria-controls="desktop-services-menu" data-section-active={pathname.startsWith("/services/")} className="text-gray-600 hover:text-blue-600 font-medium transition flex items-center">
                 Services
                 <svg className="ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
@@ -66,12 +68,12 @@ const Header = () => {
                 </div>
               </div>
             </div>
-            <Link to="/news" className="text-gray-600 hover:text-blue-600 font-medium transition">News</Link>
-            <Link to="/resources" className="text-gray-600 hover:text-blue-600 font-medium transition">Resources</Link>
-            <Link to="/tax-calculator" className="text-gray-600 hover:text-blue-600 font-medium transition">Tax Calculator</Link>
-            <Link to="/contact" className="text-gray-600 hover:text-blue-600 font-medium transition">Contact</Link>
+            <Link to="/news" aria-current={pathname === "/news" ? "page" : undefined} className="text-gray-600 hover:text-blue-600 font-medium transition">News</Link>
+            <Link to="/resources" aria-current={pathname === "/resources" ? "page" : undefined} className="text-gray-600 hover:text-blue-600 font-medium transition">Resources</Link>
+            <Link to="/tax-calculator" aria-current={pathname === "/tax-calculator" ? "page" : undefined} className="text-gray-600 hover:text-blue-600 font-medium transition">Tax Calculator</Link>
+            <Link to="/contact" aria-current={pathname === "/contact" ? "page" : undefined} className="text-gray-600 hover:text-blue-600 font-medium transition">Contact</Link>
             <Link 
-              to="/partner-planning" 
+              to="/partner-planning" aria-current={pathname === "/partner-planning" ? "page" : undefined}
               className="text-gray-600 hover:text-blue-600 font-medium transition"
             >
               Corporate tie-up

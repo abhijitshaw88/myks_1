@@ -13,7 +13,9 @@ test('homepage has full brand, app install, myKarBook link and updated WhatsApp 
     expect(screen.getByRole('heading', { name: 'Manage your business with myKarBook' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explore myKarBook/ })).toHaveAttribute('href', 'https://invoices.myks.co.in/');
     const wa = screen.getAllByRole('link').filter(link => link.getAttribute('href')?.startsWith('https://wa.me/'));
-    expect(wa).toHaveLength(2);
+    expect(wa).toHaveLength(1);
+    expect(screen.getByRole('img',{name:'myKarSahayak'})).toHaveAttribute('src','/mykarsahayak-wordmark.png');
+    expect(screen.getByRole('img',{name:'myKarSahayak circular tax and compliance artwork'})).toHaveAttribute('src','/mykarsahayak-circular-hero.png');
     wa.forEach(link => expect(link.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/917980719723\?/));
     expect(screen.getByText(/myKarSahayak\. All rights reserved/)).toBeInTheDocument();
   } finally { scroll.mockRestore(); }

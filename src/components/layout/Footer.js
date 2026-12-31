@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { WHATSAPP_NUMBER, WHATSAPP_ENQUIRY_URL, MYKARBOOK_URL } from '../../config/brand';
+import './siteNavigation.css';
+import { MYKARBOOK_URL } from '../../config/brand';
 
 const Footer = () => {
   return (
@@ -9,7 +10,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-8">
           {/* Company Info */}
           <div>
-            <div className="flex items-center gap-3 mb-4"><img src="/mykarsahayak-icon-192.png" alt="" width="48" height="48" className="rounded-lg" loading="lazy" /><h3 className="text-xl font-bold">myKarSahayak</h3></div>
+            <Link to="/" className="footer-brand" aria-label="myKarSahayak homepage"><img src="/mykarsahayak-wordmark.png" alt="myKarSahayak" width="210" height="46" loading="lazy" /></Link>
             <p className="text-gray-400 mb-4">
               Your trusted partner for tax and compliance services. We help businesses and individuals navigate the complex regulatory landscape.
             </p>
@@ -33,7 +34,6 @@ const Footer = () => {
                 </svg>
                 033 3595 6974
               </p>
-              <a href={WHATSAPP_ENQUIRY_URL} target="_blank" rel="noopener noreferrer" className="block text-green-300 hover:underline">WhatsApp: {WHATSAPP_NUMBER}</a>
             </div>
           </div>
 

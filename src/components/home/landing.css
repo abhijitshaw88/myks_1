@@ -101,3 +101,5 @@
 .brand-final .brand-primary{background:#ffb05a;color:#112a3c;border-color:#ffb05a}
 @media(max-width:760px){.brand-hero-grid{padding-block:35px 30px}.hero-mini{margin-top:20px;gap:5px}.hero-mini>div{flex-direction:column;align-items:flex-start;font-size:.77rem}.brand-art{padding:14px;border-radius:23px}.faq-groups{grid-template-columns:1fr}.brand-hero h1{font-size:clamp(2.4rem,10vw,4rem)}}
 @media(prefers-reduced-motion:reduce){.brand-art-orbit{opacity:.25}}
+
+.brand-hero .brand-art{background:transparent;border:0;box-shadow:none;padding:0;overflow:visible}.brand-hero .brand-adviser{width:min(100%,570px);max-width:none;filter:drop-shadow(0 20px 35px #030e1c80)}
