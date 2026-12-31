@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SEO from '../SEO';
 import Hero from './Hero';
+import ServiceFinder from './ServiceFinder';
 import NewYearGreeting from '../NewYearGreeting';
 import Features from './Features';
 import FAQ from '../faq/FAQ';
@@ -14,6 +15,7 @@ export default function Home() {
     <SEO title="myKarSahayak | Tax & Compliance Services" description="Income tax filing, GST, TDS, tax planning and notice assistance for individuals and businesses in India." url="https://myks.co.in/" />
     <NewYearGreeting/>
     <Hero/>
+    <ServiceFinder/>
     <Features/>
     <section className="brand-transition"><div className="brand-wrap brand-transition-grid">
       <div><p className="brand-kicker">TAX LAW TRANSITION</p><h2>Income-tax Act, 2025</h2><p>The new Act applies from Tax Year 2026–27. Earlier years, including AY 2026–27 for income earned in FY 2025–26, remain under the Income-tax Act, 1961. Use the correct period for your filing, payment or notice.</p><Link className="brand-secondary" to="/resources">Explore tax resources →</Link></div>
