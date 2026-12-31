@@ -64,7 +64,7 @@ const Header = () => {
                   <Link to="/services/gst" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">GST Services</Link>
                   <Link to="/services/tds" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">TDS/TCS Compliance</Link>
                   <Link to="/services/notice" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Notice Handling</Link>
-                  <Link to="/services/tax-planning" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Tax Planning</Link>
+                  <Link to="/services/tax-planning" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Tax Planning</Link><Link to="/services/mca" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">MCA / ROC & Company Registration</Link><Link to="/services/tax-audit" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Tax Audit Support</Link>
                 </div>
               </div>
             </div>
@@ -122,7 +122,7 @@ const Header = () => {
                     <button onClick={() => handleNavigation("/services/gst")} className="text-left px-4 py-2">GST Services</button>
                     <button onClick={() => handleNavigation("/services/tds")} className="text-left px-4 py-2">TDS/TCS Compliance</button>
                     <button onClick={() => handleNavigation("/services/notice")} className="text-left px-4 py-2">Notice Handling</button>
-                    <button onClick={() => handleNavigation("/services/tax-planning")} className="text-left px-4 py-2">Tax Planning</button>
+                    <button onClick={() => handleNavigation("/services/tax-planning")} className="text-left px-4 py-2">Tax Planning</button><button onClick={() => handleNavigation("/services/mca")} className="text-left px-4 py-2">MCA / ROC & Company Registration</button><button onClick={() => handleNavigation("/services/tax-audit")} className="text-left px-4 py-2">Tax Audit Support</button>
                   </div>
                 )}
                 <button 

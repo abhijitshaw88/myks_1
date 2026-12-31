@@ -1,0 +1,1 @@
+import {ServiceCatalog} from './ServiceCatalog';import {audit} from './serviceData';export default function TaxAuditServices(){return <ServiceCatalog data={audit}/>}

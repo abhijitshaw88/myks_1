@@ -43,6 +43,8 @@ test('mobile services exposes all five services and closes after selection', () 
   expect(within(drawer).getByRole('button', { name: 'TDS/TCS Compliance' })).toBeInTheDocument();
   expect(within(drawer).getByRole('button', { name: 'Notice Handling' })).toBeInTheDocument();
   expect(within(drawer).getByRole('button', { name: 'Tax Planning' })).toBeInTheDocument();
+  expect(within(drawer).getByRole('button', { name: 'MCA / ROC & Company Registration' })).toBeInTheDocument();
+  expect(within(drawer).getByRole('button', { name: 'Tax Audit Support' })).toBeInTheDocument();
   fireEvent.click(mobileServices);
   expect(screen.getByTestId('route')).toHaveTextContent('/services/gst');
   expect(document.getElementById('mobile-navigation')).toBeNull();

@@ -4,9 +4,9 @@ import KnowledgeCenter from './KnowledgeCenter';
 import {guides} from './knowledgeData';
 
 test('reference catalogue has unique topic ids, consistent rows and official HTTPS references',()=>{
-  expect(guides).toHaveLength(8);
-  expect(new Set(guides.map(g=>g.id)).size).toBe(8);
-  expect(guides.reduce((sum,g)=>sum+g.rows.length,0)).toBe(91);
+  expect(guides).toHaveLength(10);
+  expect(new Set(guides.map(g=>g.id)).size).toBe(10);
+  expect(guides.reduce((sum,g)=>sum+g.rows.length,0)).toBe(107);
   expect(guides.find(g=>g.id==='itr').rows).toHaveLength(7);
   guides.forEach(g=>{
     g.rows.forEach(row=>expect(row).toHaveLength(g.columns.length));

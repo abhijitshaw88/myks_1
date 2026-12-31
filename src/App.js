@@ -7,6 +7,8 @@ import ContentAdmin from './components/content/ContentAdmin';
 import Footer from './components/layout/Footer';
 import Home from './components/home/Home';
 import GSTServices from './components/services/GSTServices';
+import MCAServices from './components/services/MCAServices';
+import TaxAuditServices from './components/services/TaxAuditServices';
 import TDSServices from './components/services/TDSServices';
 import ITRServices from './components/services/ITRServices';
 import TaxPlanningServices from './components/services/TaxPlanningServices';
@@ -66,7 +68,7 @@ function App() {
           <Route path="/services" element={<Navigate to='/services/itr' replace />} />
           <Route path="/services/itr" element={<ITRServices />} />
           <Route path="/services/tax-planning" element={<TaxPlanningServices />} />
-          <Route path="/services/gst" element={<GSTServices />} />
+          <Route path="/services/gst" element={<GSTServices />} /><Route path="/services/mca" element={<MCAServices/>}/><Route path="/services/tax-audit" element={<TaxAuditServices/>}/>
           <Route path="/services/tds" element={<TDSServices />} />
           <Route path="/services/notice" element={<NoticeServices />} />
           <Route path="/resources" element={<Resources />} />

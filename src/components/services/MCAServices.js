@@ -1,0 +1,1 @@
+import {ServiceCatalog} from './ServiceCatalog';import {mca} from './serviceData';export default function MCAServices(){return <ServiceCatalog data={mca}/>}
