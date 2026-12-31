@@ -31,3 +31,8 @@ One local improvement at a time, targeted tests and local browser checks. Never 
 - Install App uses native beforeinstallprompt if browser offers it, and shows manual installation steps on other browsers. No offline-data caching, separate native app or store listing. Actual OS install not performed; event flow mocked and embedded-browser fallback tested.
 - 8/8 unit tests passed; local production build succeeded (172.51 kB main JS gzip, 8.07 kB CSS). Existing TaxCalculator warning remains. At 1440px and 390px header fit, both logos loaded, all three WhatsApp direct links matched the new number, and local home product link verified. Source search and built metadata: no old display name or WhatsApp number; domain/email unchanged.
 - Remaining: tax calculator and official date audit, approved legal/policy pages, contact API reliability, verified reviews and service pricing, accessible mobile layout, route-specific SEO, cross-brand social promotion. No live changes.
+
+## Premium service navigation and private route alias
+- Seven service links now use grouped color-coded icons, concise descriptions, active styling and a consultation CTA. Mobile uses the same service data and scrollable disclosure. Desktop keyboard Escape and outside close retained.
+- The direct /admin and /admin/ addresses redirect to /admin/content; no public admin link added and no authentication or content state changed.
+- 54 frontend tests passed, optimized local build succeeded. Isolated browser: 1280px desktop menu and MCA link, 390px mobile menu and GST link, and guarded /admin redirect all passed. No production changes or push.

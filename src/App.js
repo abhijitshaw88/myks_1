@@ -35,6 +35,7 @@ function ScrollToTop() {
 
 function App() {
   const { pathname } = useLocation();
+  if (pathname === "/admin" || pathname === "/admin/") return <Navigate to="/admin/content" replace />;
   if (pathname === "/admin/content") return <ContentAdmin />;
   return (
     <div className="min-h-screen flex flex-col">

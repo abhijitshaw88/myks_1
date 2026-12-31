@@ -49,3 +49,15 @@ test('mobile services exposes all five services and closes after selection', () 
   expect(screen.getByTestId('route')).toHaveTextContent('/services/gst');
   expect(document.getElementById('mobile-navigation')).toBeNull();
 });
+
+test('all seven services have correct links and outside activation closes menu', () => {
+  mountHeader();
+  const button = screen.getByRole('button',{name:'Services'});
+  fireEvent.click(button);
+  const menu = document.getElementById('desktop-services-menu');
+  const links = {'ITR Filing':'itr','GST Services':'gst','TDS/TCS Compliance':'tds','Notice Handling':'notice','Tax Planning':'tax-planning','MCA / ROC & Company Registration':'mca','Tax Audit Support':'tax-audit'};
+  Object.entries(links).forEach(([name,slug]) => expect(within(menu).getByRole('link',{name})).toHaveAttribute('href',`/services/${slug}`));
+  expect(within(menu).getByRole('link',{name:'Get guidance'})).toHaveAttribute('href','/contact');
+  fireEvent.mouseDown(screen.getByRole('link',{name:'Home'}));
+  expect(button).toHaveAttribute('aria-expanded','false');
+});

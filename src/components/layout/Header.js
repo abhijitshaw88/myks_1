@@ -3,6 +3,34 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import InstallAppButton from './InstallAppButton';
 import './siteNavigation.css';
 
+const serviceGroups = [
+  {label:'Tax & financial guidance',items:[
+    {path:'/services/itr',name:'ITR Filing',description:'Income tax returns & filing support',icon:'file',tone:'blue'},
+    {path:'/services/tax-planning',name:'Tax Planning',description:'Plan deductions and tax payments',icon:'chart',tone:'green'},
+    {path:'/services/notice',name:'Notice Handling',description:'Understand and respond to notices',icon:'shield',tone:'amber'},
+    {path:'/services/tax-audit',name:'Tax Audit Support',description:'Audit preparation & coordination',icon:'check',tone:'purple'},
+  ]},
+  {label:'Business & statutory compliance',items:[
+    {path:'/services/gst',name:'GST Services',description:'Registration, returns & reconciliation',icon:'receipt',tone:'green'},
+    {path:'/services/tds',name:'TDS/TCS Compliance',description:'Deductions, deposits & statements',icon:'clock',tone:'blue'},
+    {path:'/services/mca',name:'MCA / ROC & Company Registration',description:'Incorporation & corporate filings',icon:'building',tone:'amber'},
+  ]},
+];
+const serviceIcons = {
+  file:'M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6',
+  chart:'M4 19h16 M5 16l5-5 4 3 6-8 M15 6h5v5',
+  shield:'M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6z M9 12l2 2 4-4',
+  check:'M8 4h8v3h3v14H5V7h3z M9 13l2 2 4-4 M9 18h6',
+  receipt:'M6 3l3 2 3-2 3 2 3-2v18l-3-2-3 2-3-2-3 2z M9 9h6 M9 13h6',
+  clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2',
+  building:'M3 21h18 M5 21V9l7-6 7 6v12 M9 21v-5h6v5 M9 9h1 M14 9h1 M9 12h1 M14 12h1',
+};
+function ServiceIcon({item}) {
+  return <span className={`service-mega-icon tone-${item.tone}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><path d={serviceIcons[item.icon]} /></svg></span>;
+}
+function ServiceDetails({item}) {
+  return <><ServiceIcon item={item}/><span className="service-mega-text"><strong>{item.name}</strong><small>{item.description}</small></span><span className="service-mega-arrow" aria-hidden="true">&rarr;</span></>;
+}
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
@@ -54,18 +82,16 @@ const Header = () => {
             <div className="relative">
               <button type="button" ref={buttonRef} onClick={() => setIsServicesOpen(open => !open)} onKeyDown={(event) => { if (event.key === "Escape") setIsServicesOpen(false); }} aria-expanded={isServicesOpen} aria-controls="desktop-services-menu" data-section-active={pathname.startsWith("/services/")} className="text-gray-600 hover:text-blue-600 font-medium transition flex items-center">
                 Services
-                <svg className="ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="service-chevron ml-1 h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
-              <div id="desktop-services-menu" ref={dropdownRef} hidden={!isServicesOpen} onKeyDown={(event) => { if (event.key === "Escape") { setIsServicesOpen(false); buttonRef.current?.focus(); } }} className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
-                <div className="py-2">
-                  <Link to="/services/itr" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">ITR Filing</Link>
-                  <Link to="/services/gst" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">GST Services</Link>
-                  <Link to="/services/tds" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">TDS/TCS Compliance</Link>
-                  <Link to="/services/notice" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Notice Handling</Link>
-                  <Link to="/services/tax-planning" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Tax Planning</Link><Link to="/services/mca" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">MCA / ROC & Company Registration</Link><Link to="/services/tax-audit" onClick={() => setIsServicesOpen(false)} className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Tax Audit Support</Link>
+              <div id="desktop-services-menu" ref={dropdownRef} hidden={!isServicesOpen || isMenuOpen} onKeyDown={(event) => { if (event.key === "Escape") { setIsServicesOpen(false); buttonRef.current?.focus(); } }} className="service-mega-menu">
+                <div className="service-mega-heading"><span className="service-mega-kicker">MYKARSAHAYAK SERVICES</span><strong>Expert guidance, every step.</strong><small>Find the right support for your tax and business needs.</small></div>
+                <div className="service-mega-grid">
+                  {serviceGroups.map(group => <div className="service-mega-group" key={group.label}><p>{group.label}</p>{group.items.map(item => <Link key={item.path} to={item.path} aria-label={item.name} aria-current={pathname === item.path ? 'page' : undefined} onClick={() => setIsServicesOpen(false)} className="service-mega-link"><ServiceDetails item={item}/></Link>)}</div>)}
                 </div>
+                <div className="service-mega-footer"><span><strong>Not sure where to begin?</strong><small>Discuss your requirements with us.</small></span><Link to="/contact" onClick={() => setIsServicesOpen(false)}>Get guidance <span aria-hidden="true">&rarr;</span></Link></div>
               </div>
             </div>
             <Link to="/news" aria-current={pathname === "/news" ? "page" : undefined} className="text-gray-600 hover:text-blue-600 font-medium transition">News</Link>
@@ -117,12 +143,8 @@ const Header = () => {
                   Services
                 </button>
                 {isServicesOpen && (
-                  <div id="mobile-services-menu" className="flex flex-col pl-4 gap-2">
-                    <button onClick={() => handleNavigation("/services/itr")} className="text-left px-4 py-2">ITR Filing</button>
-                    <button onClick={() => handleNavigation("/services/gst")} className="text-left px-4 py-2">GST Services</button>
-                    <button onClick={() => handleNavigation("/services/tds")} className="text-left px-4 py-2">TDS/TCS Compliance</button>
-                    <button onClick={() => handleNavigation("/services/notice")} className="text-left px-4 py-2">Notice Handling</button>
-                    <button onClick={() => handleNavigation("/services/tax-planning")} className="text-left px-4 py-2">Tax Planning</button><button onClick={() => handleNavigation("/services/mca")} className="text-left px-4 py-2">MCA / ROC & Company Registration</button><button onClick={() => handleNavigation("/services/tax-audit")} className="text-left px-4 py-2">Tax Audit Support</button>
+                  <div id="mobile-services-menu" className="service-mega-mobile">
+                    {serviceGroups.map(group => <div className="service-mega-group" key={group.label}><p>{group.label}</p>{group.items.map(item => <button type="button" key={item.path} aria-label={item.name} aria-current={pathname === item.path ? 'page' : undefined} onClick={() => handleNavigation(item.path)} className="service-mega-link"><ServiceDetails item={item}/></button>)}</div>)}
                   </div>
                 )}
                 <button 
