@@ -16,6 +16,7 @@ test('homepage has full brand, app install, myKarBook link and updated WhatsApp 
     expect(wa).toHaveLength(1);
     expect(screen.getByRole('img',{name:'myKarSahayak'})).toHaveAttribute('src','/mykarsahayak-wordmark.png');
     expect(screen.getByRole('img',{name:'myKarSahayak circular tax and compliance artwork'})).toHaveAttribute('src','/mykarsahayak-circular-hero.png');
+    expect(screen.getByRole('img',{name:'myKarSahayak circular tax and compliance artwork'}).closest('picture').querySelector('source')).toHaveAttribute('srcset','/mykarsahayak-circular-hero.webp');
     wa.forEach(link => expect(link.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/917980719723\?/));
     expect(screen.getByText(/myKarSahayak\. All rights reserved/)).toBeInTheDocument();
   } finally { scroll.mockRestore(); }

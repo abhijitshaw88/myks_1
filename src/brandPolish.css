@@ -19,6 +19,11 @@
   border: 1px solid #c8edda;
   box-shadow: 0 0 0 6px #cbebdb15, 0 16px 46px #061b3040;
 }
+.brand-hero .brand-adviser-picture {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
 .brand-hero .brand-adviser {
   width: 94%;
   height: auto;
