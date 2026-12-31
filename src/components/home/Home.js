@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SEO from '../SEO';
 import Hero from './Hero';
+import NewYearGreeting from '../NewYearGreeting';
 import Features from './Features';
 import FAQ from '../faq/FAQ';
 import News from '../content/News';
@@ -9,6 +10,7 @@ import './landing.css';
 export default function Home() {
   return <div className="brand-home">
     <SEO title="myKarSahayak | Tax & Compliance Services" description="Income tax filing, GST, TDS, tax planning and notice assistance for individuals and businesses in India." url="https://myks.co.in/" />
+    <NewYearGreeting/>
     <Hero/>
     <Features/>
     <section className="brand-transition"><div className="brand-wrap brand-transition-grid">
