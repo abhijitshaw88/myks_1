@@ -520,7 +520,7 @@ export const guides=[
       ],
       [
         "Form 141 guidance",
-        "https://www.incometaxindia.gov.in/documents/d/guest/fn-141"
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/form-141-challan-cum-statement-deduction-tax-us-3931-3932"
       ]
     ],
     "cards": []
@@ -560,12 +560,12 @@ export const guides=[
         "TCS",
         "27EQ",
         "143",
-        "15 July, 15 October, 15 January, 15 May"
+        "TY 2026-27 (Form 143): 31 July, 31 October, 31 January, 31 May. Earlier Form 27EQ: 15 July, 15 October, 15 January, 15 May; subject to applicable extensions."
       ],
       [
         "Property transfer",
         "26QB",
-        "141 Schedule B",
+        "141 Schedule B (resident seller); Schedule E from 1 October 2026 for covered non-resident sellers",
         "Prescribed challan-cum-statement timing"
       ],
       [
@@ -607,12 +607,16 @@ export const guides=[
     ],
     "sources": [
       [
+        "Form 143 quarterly TCS dates",
+        "https://www.incometax.gov.in/iec/foportal/newformpage/forms/from143-um"
+      ],
+      [
         "Quarterly TDS/TCS forms",
         "https://www.incometaxindia.gov.in/tax-services/process-to-file-tds-tcs-statement-form-138-140-143-144"
       ],
       [
         "Form 141 guidance",
-        "https://www.incometaxindia.gov.in/documents/d/guest/fn-141"
+        "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/form-141-challan-cum-statement-deduction-tax-us-3931-3932"
       ],
       [
         "Certificates guidance",
