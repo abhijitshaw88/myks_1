@@ -8,16 +8,13 @@
   display: grid;
   place-items: center;
   border: 0;
-  background: transparent;
-  box-shadow: none;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 16px 46px #061b3040;
   overflow: visible;
 }
 .brand-hero .brand-art::before {
-  inset: 1%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 43% 35%, #e0efe4 0%, #c3dfd1 54%, #a5caba 100%);
-  border: 1px solid #c8edda;
-  box-shadow: 0 0 0 6px #cbebdb15, 0 16px 46px #061b3040;
+  content: none;
 }
 .brand-hero .brand-adviser-picture {
   width: 100%;
