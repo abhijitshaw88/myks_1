@@ -1,0 +1,21 @@
+.overlay{box-sizing:border-box;position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:90;padding:20px;isolation:isolate}
+.card{box-sizing:border-box;isolation:isolate;position:relative;overflow:hidden;width:min(600px,calc(100vw - 40px));text-align:center;border-radius:28px;padding:35px 24px 26px;color:#f4fbff;background:radial-gradient(ellipse at 15% 0%,#18576a,transparent 56%),radial-gradient(ellipse at 98% 100%,#30215b,transparent 58%),linear-gradient(145deg,#081a37,#11294b);box-shadow:0 24px 70px #06152e77,inset 0 0 0 1px #d7edf340;animation:greeting-in-out 2.5s both;display:flex;align-items:center;flex-direction:column}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.piece{position:absolute;width:8px;height:13px;background:var(--piece-color);left:var(--x);top:var(--y);border-radius:var(--shape);opacity:.83;transform:translate(-50%,-50%) rotate(var(--rotation));animation:burst 1.5s cubic-bezier(.17,.9,.25,1) both;animation-delay:var(--delay);box-shadow:0 0 9px var(--piece-color)}
+.eyebrow{margin:0;color:#ffe1a7;font-size:clamp(10px,2vw,13px);letter-spacing:.25em;font-weight:800;text-shadow:0 2px 8px #071832}
+.year{font-family:inherit;display:block;margin:5px auto -4px;font-size:clamp(85px,18vw,150px);font-weight:950;line-height:1.05;letter-spacing:-.075em;padding-right:.075em;background:linear-gradient(175deg,#fff0a4 2%,#ffcc4e 20%,#fd657d 43%,#af84fc 58%,#44dada 76%,#64e69e 96%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #07162b88)}
+.headline{font-weight:800;font-size:clamp(22px,4.9vw,37px);margin:3px 0 7px;line-height:1.2;text-shadow:0 3px 12px #071832}
+.message{font-size:clamp(12px,2.6vw,15px);color:#dceef7;max-width:360px;margin:0 0 17px;line-height:1.45;text-shadow:0 2px 6px #071832}
+.brand{letter-spacing:.045em;font-size:13px;font-weight:750;color:#ffdfa1;border-top:1px solid #fff3;padding-top:12px;width:60%}
+@keyframes greeting-in-out{0%{opacity:0;transform:translateY(12px) scale(.86)}12%,83%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px) scale(.97)}}
+@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}35%{opacity:.85;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rotation)) scale(1)}100%{opacity:.65;transform:translate(-50%,-50%) rotate(var(--rotation))}}
+@media(prefers-reduced-motion:reduce){.card,.piece{animation:none!important;transform:none!important}.piece{opacity:.35}}
+/* Transparent festive overlay; keep the foreground readable over light and dark sites. */
+.card{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+.confetti{overflow:visible}
+.piece{box-shadow:0 0 7px var(--piece-color);outline:1px solid #ffffff9c}
+.eyebrow,.headline,.message,.brand{color:#09254a;paint-order:stroke fill;-webkit-text-stroke:2px #fff;text-shadow:0 2px 6px #fff,0 1px 3px #09254a33}
+.eyebrow{color:#b8510b;-webkit-text-stroke:1.5px white}
+.year{filter:drop-shadow(0 2px 0 #ffffff) drop-shadow(0 -1px 0 #ffffff) drop-shadow(0 3px 5px #09254a66)}
+.message,.brand{-webkit-text-stroke:1px white}
+.brand{border-top:none;color:#0c663c;padding-top:6px}

@@ -10,10 +10,10 @@ const SEO = ({
   type = 'website',
   structuredData = null 
 }) => {
-  const defaultTitle = 'MyKS - Professional Tax Filing Services | ITR, GST, TDS Filing in India';
-  const defaultDescription = 'Professional tax filing services in India. Expert ITR filing, GST registration & filing, TDS compliance, tax planning & notice handling. Get your taxes filed accurately by certified professionals.';
-  const defaultKeywords = 'tax filing, ITR filing, GST filing, income tax return, GST registration, TDS filing, tax planning, tax consultant, CA services, tax compliance, online tax filing, e-filing, tax return filing, GST return, TDS return, tax services India';
-  const defaultImage = '/myks-logo.png';
+  const defaultTitle = 'myKarSahayak - Professional Tax Filing Services | ITR, GST, TDS Filing in India';
+  const defaultDescription = 'Professional tax filing services in India. Expert ITR filing, GST registration & filing, TDS compliance, tax planning & notice handling.';
+  const defaultKeywords = 'tax filing, ITR filing, GST filing, income tax return, GST registration, TDS filing, tax planning, tax consultant, tax compliance, online tax filing, e-filing, tax return filing, GST return, TDS return, tax services India';
+  const defaultImage = 'https://myks.co.in/mykarsahayak-logo.png';
   const defaultUrl = 'https://myks.co.in';
 
   const seoTitle = title || defaultTitle;

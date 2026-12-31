@@ -1,0 +1,160 @@
+/* Public site brand polish: use original transparent artwork, never crop the seal. */
+.brand-hero .brand-art {
+  width: min(100%, 530px);
+  aspect-ratio: 1;
+  margin: auto;
+  padding: 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 16px 46px #061b3040;
+  overflow: visible;
+}
+.brand-hero .brand-art::before {
+  content: none;
+}
+.brand-hero .brand-adviser-picture {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.brand-hero .brand-adviser {
+  width: 94%;
+  height: auto;
+  max-width: none;
+  filter: none;
+  object-fit: contain;
+}
+/* One small mint badge language across the public website. */
+.ks-assistant-header img {
+  flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+  padding: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #e3f1e7, #b4d6c7);
+  border: 1px solid #b5d7c8;
+  filter: none;
+}
+.footer-brand {
+  isolation: isolate;
+}
+.footer-brand::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d6eddf, #b0d5c3 80%, #93c3b0);
+}
+.footer-brand-emblem {
+  filter: none;
+}
+/* Consistent typography, touch targets, keyboard focus and layout. */
+.brand-home, .site-header, .site-footer, .ks-assistant {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+.brand-home h1, .brand-home h2, .brand-home h3 {
+  text-wrap: balance;
+}
+.brand-home h1 {
+  font-weight: 760;
+}
+.brand-home .brand-service {
+  min-width: 0;
+  border-radius: 16px;
+}
+.brand-home .brand-service p, .brand-home .service-bullets {
+  overflow-wrap: anywhere;
+}
+.brand-home .brand-service:focus-visible, .brand-home .brand-arrow:focus-visible,
+.brand-home button:focus-visible, .brand-home summary:focus-visible {
+  outline: 2px solid #11654b;
+  outline-offset: 3px;
+}
+.brand-home .brand-primary, .brand-home .brand-secondary {
+  min-height: 46px;
+}
+.brand-home .brand-hero .brand-secondary:focus-visible,
+.brand-home .service-intro .brand-secondary:focus-visible,
+.brand-home .brand-final .brand-primary:focus-visible {
+  outline: 3px solid #ffc478;
+  outline-offset: 3px;
+}
+.brand-home .brand-kicker { letter-spacing: .12em; }
+.brand-home .brand-steps > div > span {color:#a8500c;}
+.brand-home .brand-hero .hero-mini b {color:#f9c782;}
+.brand-home .calendar-weekday {color:#4d6575;}
+.brand-home .calendar-category {color:#15573b;}
+.brand-home .calendar-date strong {font-variant-numeric:tabular-nums;}
+.brand-home .calendar-grid button, .brand-home .calendar-filters button {min-height:44px;}
+.site-header .container { width:100%; }
+.site-header [aria-label="Toggle menu"] {min-height:44px;min-width:44px;}
+.ks-assistant-topics button {min-height:38px;}
+.ks-assistant-note {font-size:11px;}
+.ks-skip-link {
+  position:fixed;left:12px;top:12px;z-index:100;
+  padding:12px 16px;color:white;background:#09254a;
+  border-radius:8px;transform:translateY(-180%);
+}
+.ks-skip-link:focus {transform:none;outline:3px solid #ffb05a;}
+#main-content {scroll-margin-top:90px;min-width:0;}
+@media(max-width:1000px) and (min-width:761px) {
+  .brand-hero-grid {gap:25px;}
+  .brand-hero h1 {font-size:clamp(2.5rem,5.5vw,4.25rem);}
+  .service-intro-grid {gap:24px;}
+  .brand-services {gap:12px;}
+}
+@media(max-width:760px) {
+  .brand-hero .brand-art {max-width: min(100%, 390px);margin-block:8px 4px;}
+  .brand-home .brand-section {padding-block:44px;}
+  .brand-home .brand-service {padding:18px;}
+  .brand-home .brand-actions {margin-block:21px;gap:10px;}
+  .brand-home .service-intro h1 {font-size:clamp(2rem,7vw,3.3rem);}
+  .brand-home .service-intro .service-art {min-height:0;}
+  .brand-home .calendar-grid {gap:3px;}
+  .brand-home .service-nav a {min-height:42px;}
+}
+@media(max-width:390px) {
+  .site-header a[aria-label="myKarSahayak home"] img {width:135px;}
+  .site-header .container {padding-inline:7px;}
+  .site-header .container > div {gap:4px;}
+  .brand-home .brand-wrap {padding-inline:16px;}
+  .brand-home .brand-actions > a {width:100%;}
+  .brand-home .service-art-points {grid-template-columns:1fr;}
+  .brand-home .service-art-points > div {display:flex;}
+  .brand-home .calendar-panel {padding:10px;}
+  .brand-home .calendar-grid button {min-height:40px;}
+  .brand-home .calendar-entry {grid-template-columns:48px minmax(0,1fr);gap:8px;padding:10px;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .brand-home *, .site-header *, .site-footer * {scroll-behavior:auto!important;}
+ .brand-home .brand-enter, .brand-home .service-art-orbit {animation:none!important;}
+ .brand-home .brand-primary, .brand-home .brand-secondary, .brand-home .brand-service,
+ .ks-assistant-launch {transition:none!important;}
+}
+
+/* Content remains readable from the first rendered frame. */
+.brand-home .brand-enter {animation:ks-enter .32s ease-out both;}
+@keyframes ks-enter {from{transform:translateY(7px)}to{transform:none}}
+@media(max-width:500px) {
+  .ks-assistant {right:12px;bottom:66px;}
+  .ks-assistant-launch {width:46px;height:46px;justify-content:center;padding:0;border-radius:50%;}
+  .ks-assistant-launch span {display:none;}
+  .whatsapp {right:12px!important;bottom:12px!important;}
+  .whatsapp a {width:44px;height:44px;}
+  .whatsapp svg {width:36px!important;height:36px!important;}
+  .ks-assistant-panel {width:min(378px,calc(100vw - 24px));max-height:min(570px,calc(100dvh - 124px));}
+}
+@media(prefers-reduced-motion:reduce){.brand-home .brand-enter{animation:none!important;}}
+.news-collection {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.news-collection.single {grid-template-columns:minmax(0,1fr);max-width:940px;}
+.news-collection .brand-service {padding:25px;}
+.news-collection .brand-service h3 {font-size:clamp(1.18rem,2.4vw,1.55rem);}
+.news-collection .brand-service p {max-width:78ch;}
+.news-collection .news-actions {display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-top:auto;}
+@media(max-width:760px){.news-collection {grid-template-columns:1fr;gap:12px;}.news-collection .brand-service{padding:18px;}}

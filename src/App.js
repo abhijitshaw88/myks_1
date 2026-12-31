@@ -2,9 +2,13 @@ import React, { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/layout/Header';
 import Announcement from './components/Announcement';
+import News from './components/content/News';
+import ContentAdmin from './components/content/ContentAdmin';
 import Footer from './components/layout/Footer';
 import Home from './components/home/Home';
 import GSTServices from './components/services/GSTServices';
+import MCAServices from './components/services/MCAServices';
+import TaxAuditServices from './components/services/TaxAuditServices';
 import TDSServices from './components/services/TDSServices';
 import ITRServices from './components/services/ITRServices';
 import TaxPlanningServices from './components/services/TaxPlanningServices';
@@ -14,6 +18,9 @@ import Contact from './components/contact/Contact';
 import Resources from './components/Resources';
 import TaxCalculator from './components/TaxCalculator';
 import NotFound from './components/NotFound';
+import HelpAssistant from './components/help/HelpAssistant';
+import { WHATSAPP_ENQUIRY_URL } from './config/brand';
+import './brandPolish.css';
 
 // Custom hook to scroll to top on route change
 function ScrollToTop() {
@@ -27,13 +34,17 @@ function ScrollToTop() {
 }
 
 function App() {
+  const { pathname } = useLocation();
+  if (pathname === "/admin" || pathname === "/admin/") return <Navigate to="/admin/content" replace />;
+  if (pathname === "/admin/content") return <ContentAdmin />;
   return (
     <div className="min-h-screen flex flex-col">
       <ScrollToTop />
+      <a className="ks-skip-link" href="#main-content">Skip to main content</a>
       {/* WhatsApp Floating Button */}
       <div className="fixed bottom-6 right-6 z-50 flex items-center whatsapp" title="WhatsApp us">
         <a
-          href="https://wa.me/917605843136?text=Hello, I would like to know more about myKarSahayak services. https://myks.co.in Please share some more details."
+          href={WHATSAPP_ENQUIRY_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-center bg-[#25d366] hover:bg-[#1ebe57] rounded-full shadow-lg transition p-1"
@@ -53,18 +64,20 @@ function App() {
           </svg>
         </a>
       </div>
+      <HelpAssistant />
       <Header />
       <Announcement />
-      <main className="flex-grow">
+      <main id="main-content" className="flex-grow" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Navigate to='/services/itr' replace />} />
           <Route path="/services/itr" element={<ITRServices />} />
           <Route path="/services/tax-planning" element={<TaxPlanningServices />} />
-          <Route path="/services/gst" element={<GSTServices />} />
+          <Route path="/services/gst" element={<GSTServices />} /><Route path="/services/mca" element={<MCAServices/>}/><Route path="/services/tax-audit" element={<TaxAuditServices/>}/>
           <Route path="/services/tds" element={<TDSServices />} />
           <Route path="/services/notice" element={<NoticeServices />} />
           <Route path="/resources" element={<Resources />} />
+          <Route path="/news" element={<News />} />
           <Route path="/tax-calculator" element={<TaxCalculator />} />
           <Route path="/partner-planning" element={<PartnerPlanning />} />
           <Route path="/contact" element={<Contact />} />
