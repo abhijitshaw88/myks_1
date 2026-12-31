@@ -23,6 +23,8 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    if (["127.0.0.1","localhost"].includes(window.location.hostname)) { setSubmitStatus("preview"); return; }
     setIsSubmitting(true);
     setSubmitStatus(null);
 
@@ -62,7 +64,7 @@ const Contact = () => {
           <h2 className="text-3xl font-bold text-gray-800 mb-4">Contact Us</h2>
           <p className="text-gray-600 max-w-2xl mx-auto">Get in touch with us for any queries or to schedule a consultation.</p>
         </div>
-        
+
         <div className="max-w-4xl mx-auto">
           <div className="bg-white rounded-xl shadow-lg p-8">
             {/* Success Message */}
@@ -81,6 +83,8 @@ const Contact = () => {
               </div>
             )}
 
+            {submitStatus === "preview" && <p role="status" className="p-4 mb-4 border rounded-lg bg-amber-50">Local preview only. No enquiry has been sent.</p>}
+            <p className="mb-5 text-sm text-slate-600">Use this form for a brief enquiry. Do not include OTPs, passwords, full tax identifiers, bank credentials or confidential tax records. Your enquiry details are sent to our contact service when submitted on the live site.</p>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
@@ -90,7 +94,7 @@ const Contact = () => {
                   <input
                     type="text"
                     id="name"
-                    name="name"
+                    name="name" maxLength={100}
                     value={formData.name}
                     onChange={handleChange}
                     required
@@ -106,7 +110,7 @@ const Contact = () => {
                   <input
                     type="email"
                     id="email"
-                    name="email"
+                    name="email" maxLength={254}
                     value={formData.email}
                     onChange={handleChange}
                     required
@@ -116,7 +120,7 @@ const Contact = () => {
                   />
                 </div>
               </div>
-              
+
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
@@ -125,7 +129,7 @@ const Contact = () => {
                   <input
                     type="tel"
                     id="phone"
-                    name="phone"
+                    name="phone" maxLength={20}
                     value={formData.phone}
                     onChange={handleChange}
                     required
@@ -134,55 +138,16 @@ const Contact = () => {
                     placeholder="Enter your phone number"
                   />
                 </div>
-                <div className="flex items-end">
-                  <div className="w-full">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Preferred Contact Method
-                    </label>
-                    <div className="flex space-x-4">
-                      <label className="flex items-center">
-                        <input
-                          type="radio"
-                          name="contactMethod"
-                          value="email"
-                          defaultChecked
-                          disabled={isSubmitting}
-                          className="mr-2"
-                        />
-                        <span className="text-sm text-gray-600">Email</span>
-                      </label>
-                      <label className="flex items-center">
-                        <input
-                          type="radio"
-                          name="contactMethod"
-                          value="phone"
-                          disabled={isSubmitting}
-                          className="mr-2"
-                        />
-                        <span className="text-sm text-gray-600">Phone</span>
-                      </label>
-                      <label className="flex items-center">
-                        <input
-                          type="radio"
-                          name="contactMethod"
-                          value="whatsapp"
-                          disabled={isSubmitting}
-                          className="mr-2"
-                        />
-                        <span className="text-sm text-gray-600">WhatsApp</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
+
               </div>
-              
+
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
                   Message *
                 </label>
                 <textarea
                   id="message"
-                  name="message"
+                  name="message" maxLength={1500}
                   value={formData.message}
                   onChange={handleChange}
                   required
@@ -192,14 +157,14 @@ const Contact = () => {
                   placeholder="Please describe your requirements or any questions you have..."
                 ></textarea>
               </div>
-              
+
               <div className="text-center">
                 <button
                   type="submit"
                   disabled={isSubmitting}
                   className={`px-8 py-3 rounded-lg font-medium transition shadow-md ${
-                    isSubmitting 
-                      ? 'bg-gray-400 text-white cursor-not-allowed' 
+                    isSubmitting
+                      ? 'bg-gray-400 text-white cursor-not-allowed'
                       : 'bg-blue-600 hover:bg-blue-700 text-white'
                   }`}
                 >
@@ -250,4 +215,4 @@ const Contact = () => {
   );
 };
 
-export default Contact; 
+export default Contact;

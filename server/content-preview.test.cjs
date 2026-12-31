@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto'),{spawn}=require('node:child_process');
+const directory=fs.mkdtempSync(path.join(os.tmpdir(),'myks-content-synthetic-')),port=38182,base='http://127.0.0.1:'+port,child=spawn(process.execPath,[path.join(__dirname,'content-preview.cjs')],{env:{...process.env,MYKS_CONTENT_DATA:directory,MYKS_CONTENT_PORT:String(port)},stdio:'ignore'});
+const cookies={};const request=async(p,method='GET',data,auth=false,origin=base)=>{const r=await fetch(base+'/api/content/'+p,{method,headers:{...(data?{'Content-Type':'application/json',Origin:origin}:{}),...(auth?{Cookie:Object.entries(cookies).map(([k,v])=>k+'='+v).join('; ')}:{})},...(data?{body:JSON.stringify(data)}:{})});for(const c of r.headers.getSetCookie()){const [k,v]=c.split(';')[0].split('=');cookies[k]=v;}return{status:r.status,data:await r.json()};};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));const date=delta=>new Date(Date.now()+delta).toISOString();
+(async()=>{try{
+ for(let i=0;i<40;i++){try{await request('public');break;}catch{await wait(100);}}
+ assert.equal((await request('public')).data.items.length,0);
+ assert.equal((await request('admin')).status,401);
+ const fixture=JSON.parse(fs.readFileSync(path.join(directory,'content.json'))),setup=fs.readFileSync(path.join(directory,'owner-setup.txt'),'utf8'),pair=setup.match(/Pairing code: (\w+)/)[1];
+ const b=Buffer.alloc(8);b.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));const h=crypto.createHmac('sha1',Buffer.from(fixture.secret,'hex')).update(b).digest();const code=((h.readUInt32BE(h[h.length-1]&15)&0x7fffffff)%1000000).toString().padStart(6,'0');
+ assert.equal((await request('verify','POST',{pair:'invalid',code})).status,401);
+ assert.equal((await request('verify','POST',{pair,code},false,'http://evil.invalid')).status,403);
+ assert.equal((await request('verify','POST',{pair,code})).status,200);
+ assert.equal((await request('admin','GET',null,true)).status,200);
+ assert.equal(fs.existsSync(path.join(directory,'owner-setup.txt')),false);
+ assert.equal((await request('verify','POST',{pair,code},true)).status,401);
+ const item={kind:'news',category:'Income Tax',title:'SYNTHETIC Only',body:'Local fixture',source:'https://www.incometax.gov.in/',start:date(-60000),end:date(60000),published:false};
+ assert.equal((await request('admin','POST',item,false)).status,401);
+ let saved=await request('admin','POST',item,true);assert.equal(saved.status,200);assert.equal((await request('public')).data.items.length,0);
+ const id=saved.data.item.id;
+ assert.equal((await request('admin','POST',{...item,id,published:true,source:'javascript:alert(1)'},true)).status,400);
+ assert.equal((await request('admin','POST',{...item,id,published:true},true)).status,200);assert.equal((await request('public')).data.items.length,1);
+ assert.equal((await request('admin','POST',{...item,id,start:date(600000),end:date(700000),published:true},true)).status,200);assert.equal((await request('public')).data.items.length,0);
+ assert.equal((await request('admin','POST',{...item,id,start:date(-600000),end:date(-300000),published:true},true)).status,200);assert.equal((await request('public')).data.items.length,0);
+ assert.equal((await request('admin','POST',{...item,kind:'announcement',end:null},true)).status,400);
+ assert.equal((await request('admin','POST',{...item,kind:'announcement',published:true},true)).status,200);assert.equal((await request('public')).data.items.length,1);
+ assert.equal((await request('logout','POST',{},true)).status,200);assert.equal((await request('admin','GET',null,true)).status,401);
+ let r=await fetch(base+'/admin/content');assert.equal(r.headers.get('x-robots-tag'),'noindex,nofollow');
+ console.log('PASS: 23 local content checks (authorization, device+TOTP, replay, CSRF, draft/publish, scheduled/expired, unsafe URL, banner expiry, logout, noindex).');
+ }finally{child.kill();await new Promise(r=>child.once('exit',r));if(path.dirname(directory)===os.tmpdir()&&path.basename(directory).startsWith('myks-content-synthetic-'))fs.rmSync(directory,{recursive:true,force:true});}})().catch(e=>{console.error(e.message);process.exitCode=1;});

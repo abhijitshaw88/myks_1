@@ -5,7 +5,7 @@ const NoticeServices = () => {
   const noticeTypes = [
     {
       title: "Income Tax Notices",
-      description: "Scrutiny (Section 143), Defective Return (139(9)), Refund Adjustment (245), Non-filing, etc.",
+      description: "Scrutiny, defective returns, refund adjustment and non-filing notices. The applicable Act depends on the tax period: 1961 Act for AY 2026–27 and earlier; 2025 Act for TY 2026–27 onward.",
       icon: "📤"
     },
     {

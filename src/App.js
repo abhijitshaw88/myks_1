@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/layout/Header';
 import Announcement from './components/Announcement';
+import News from './components/content/News';
+import ContentAdmin from './components/content/ContentAdmin';
 import Footer from './components/layout/Footer';
 import Home from './components/home/Home';
 import GSTServices from './components/services/GSTServices';
@@ -28,6 +30,8 @@ function ScrollToTop() {
 }
 
 function App() {
+  const { pathname } = useLocation();
+  if (pathname === "/admin/content") return <ContentAdmin />;
   return (
     <div className="min-h-screen flex flex-col">
       <ScrollToTop />
@@ -66,6 +70,7 @@ function App() {
           <Route path="/services/tds" element={<TDSServices />} />
           <Route path="/services/notice" element={<NoticeServices />} />
           <Route path="/resources" element={<Resources />} />
+          <Route path="/news" element={<News />} />
           <Route path="/tax-calculator" element={<TaxCalculator />} />
           <Route path="/partner-planning" element={<PartnerPlanning />} />
           <Route path="/contact" element={<Contact />} />

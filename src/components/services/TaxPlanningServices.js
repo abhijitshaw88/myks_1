@@ -15,7 +15,7 @@ const TaxPlanningServices = () => {
     },
     {
       title: "Optimize Savings",
-      description: "Uncover legitimate and strategic tax-saving opportunities across various sections like 80C, 80D, 80CCD(1B), HRA, capital gains, home loans, and more.",
+      description: "Review eligible investments, health insurance, pension contributions, salary exemptions and home loan provisions under the applicable Act and regime.",
       icon: "💰"
     },
     {
@@ -65,7 +65,7 @@ const TaxPlanningServices = () => {
     },
     {
       question: "What are the main tax-saving investment options?",
-      answer: "Popular options include ELSS, PPF, EPF, NPS, tax-saving FDs, and various insurance products under Section 80C."
+      answer: "Depending on the applicable year and regime, eligible options may include ELSS, PPF, EPF, NPS, tax-saving deposits and insurance. Eligibility and limits must be verified before claiming."
     },
     {
       question: "How can businesses optimize their tax liability?",

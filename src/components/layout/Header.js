@@ -45,8 +45,7 @@ const Header = () => {
       <div className="container mx-auto px-2 sm:px-6 py-3">
         <div className="flex items-center justify-between gap-2">
           <Link to="/" className="flex items-center gap-2 shrink-0 text-sm sm:text-xl font-bold text-[#09254a]" aria-label="myKarSahayak home">
-            <img src="/mykarsahayak-icon-192.png" alt="" width="44" height="44" className="h-8 w-8 sm:h-11 sm:w-11 object-contain" />
-            <span>myKar<span className="text-green-700">Sahayak</span></span>
+            <img src="/mykarsahayak-wordmark.png" alt="" width="210" height="46" className="w-[154px] sm:w-[210px] h-auto object-contain" />
           </Link>
           <nav className="hidden xl:flex gap-5 items-center text-sm">
             <Link to="/" className="text-blue-600 font-medium hover:underline underline-offset-4 transition">Home</Link>
@@ -67,6 +66,7 @@ const Header = () => {
                 </div>
               </div>
             </div>
+            <Link to="/news" className="text-gray-600 hover:text-blue-600 font-medium transition">News</Link>
             <Link to="/resources" className="text-gray-600 hover:text-blue-600 font-medium transition">Resources</Link>
             <Link to="/tax-calculator" className="text-gray-600 hover:text-blue-600 font-medium transition">Tax Calculator</Link>
             <Link to="/contact" className="text-gray-600 hover:text-blue-600 font-medium transition">Contact</Link>
@@ -101,6 +101,7 @@ const Header = () => {
             <div className="absolute inset-0 bg-black bg-opacity-20 backdrop-blur-sm transition-opacity animate-fade-in" onClick={toggleMenu}></div>
             <div className="relative mt-0 bg-white rounded-l-2xl shadow-2xl p-6 w-4/5 max-w-xs h-full overflow-y-auto animate-slide-in-right flex flex-col">
               <nav className="flex flex-col space-y-4">
+                <button onClick={() => handleNavigation("/news")} className="text-left px-4 py-2 text-gray-600 font-medium hover:bg-blue-50 rounded-lg transition">News & Updates</button>
                 <button 
                   onClick={() => handleNavigation('/')} 
                   className="text-left px-4 py-2 text-blue-600 font-medium hover:bg-blue-50 rounded-lg transition"

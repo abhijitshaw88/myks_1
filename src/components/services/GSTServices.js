@@ -75,11 +75,11 @@ const GSTServices = () => {
     {
       title: 'GST Compliance – Freelancers',
       price: 'Starting from ₹12,000 yearly / ₹1,500 monthly',
-      description: 'GSTR-1 Filing, GSTR-3B Filing, ITC Reconciliation (Purchase Register vs GSTR-2A), Annual Return excluded',
+      description: 'GSTR-1 Filing, GSTR-3B Filing, ITC Reconciliation (Purchase Register vs GSTR-2B), Annual Return excluded',
       features: [
         'GSTR-1 Filing',
         'GSTR-3B Filing',
-        'ITC Reconciliation (Purchase Register vs GSTR-2A)',
+        'ITC Reconciliation (Purchase Register vs GSTR-2B)',
         'Annual Return excluded',
       ],
       cta: 'Activate Now',

@@ -70,41 +70,41 @@ export const ServiceSelector = () => {
 const TDSServices = () => {
   const tdsServices = [
     {
-      title: "TDS on Salary Payments (Form 24Q)",
-      description: "We manage quarterly returns for salaries paid to employees, including tax computation, challan mapping, and Form 16 generation.",
+      title: "Salary TDS (Form 138; formerly 24Q)",
+      description: "Quarterly salary statements, tax computation, challan mapping and certificate support. For TY 2026–27 use the applicable Form 138 and Form 130; earlier periods retain legacy forms.",
       icon: "📑"
     },
     {
-      title: "TDS on Property Transactions (Section 194IA / Form 26QB)",
-      description: "If you're buying immovable property worth more than ₹50 lakhs, you're liable to deduct 1% TDS. We assist with Form 26QB filing, challan payment, PAN verification, and correction or revision in case of wrong PAN/details.",
+      title: "TDS on property transactions",
+      description: "Review applicability, valuation basis, PAN, payment and corrections. Form 141 applies to covered transactions from TY 2026–27; Form 26QB applies to earlier periods.",
       icon: "🏠"
     },
     {
-      title: "TDS on Rent Payments (Section 194I / 26QC)",
-      description: "Applicable on rent paid for commercial/residential properties exceeding ₹2.4 lakhs annually. We help with Form 26QC preparation and filing, HUF/individual deduction compliance, and generation of Form 16C for landlords.",
+      title: "TDS on rent payments",
+      description: "Determine the applicable category, threshold and statement according to the period and deductor. Form 141 applies to covered individual/HUF rent transactions from TY 2026–27 (formerly Form 26QC).",
       icon: "🏢"
     },
     {
-      title: "TDS on Commission or Brokerage (Section 194H)",
-      description: "If you're paying commission, referral fees, or brokerage exceeding ₹15,000 per annum, we assist in TDS deduction and return filing under 26Q, Form 16A generation, and vendor PAN validation and challan tracking.",
+      title: "TDS on commission or brokerage",
+      description: "Review applicable thresholds, deductor category and rate, statement filing, certificate support and vendor PAN validation. Section 393 of the 2025 Act applies to relevant non-salary deductions from TY 2026–27.",
       icon: "💼"
     },
     {
-      title: "TDS on Professional & Contractual Services (Section 194J / 194C)",
+      title: "TDS on professional & contractual services",
       description: "We handle TDS return filing for service payments to professionals, freelancers, contractors, etc., under applicable sections.",
       icon: "🧾"
     }
   ];
 
   const keyFeatures = [
-    "Quarterly Return Filing – Forms 24Q, 26Q, 27Q, 27EQ",
-    "Form 16/16A Generation – Professionally formatted and auto-emailed",
+    "Quarterly statements: Forms 138, 140, 144 and 143 for TY 2026–27; legacy forms for earlier periods",
+    "TDS certificate support: Forms 130, 131 and 132 where applicable; legacy certificates for earlier periods",
     "Correction & Rectification – File revised statements and fix past errors",
     "TAN Registration Assistance – Apply and track your TAN online",
     "Bulk PAN Verification – Eliminate mismatches with TRACES validation",
-    "TRACES Integration – Auto-import data from previously filed returns",
-    "Dashboard Access – View all deductor information in one place",
-    "Early Warning System – Get alerts for potential defaults and notices"
+    "TRACES statement and certificate assistance",
+    "Deductor record and challan reconciliation",
+    "Review of defaults, corrections and notices"
   ];
 
   const whoShouldUse = [

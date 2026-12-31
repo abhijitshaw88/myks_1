@@ -57,6 +57,7 @@ const Footer = () => {
                 <Link to="/tax-calculator" className="text-gray-400 hover:text-white transition">Tax Calculator</Link>
               </li>
               <li>
+                <Link to="/news" className="text-gray-400 hover:text-white transition">News & Updates</Link></li><li>
                 <Link to="/resources" className="text-gray-400 hover:text-white transition">Resources</Link>
               </li>
               <li>

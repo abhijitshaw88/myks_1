@@ -1,0 +1,7 @@
+import { Link } from 'react-router-dom';
+import usePublicContent from './usePublicContent';
+export default function News({compact=false}){
+ const {items,loaded}=usePublicContent();const posts=items.filter(i=>i.kind==='news').slice(0,compact?3:100);
+ return <section className="brand-home brand-section" id="news"><div className="brand-wrap"><div className="flex flex-wrap justify-between items-end gap-4"><div className="brand-section-heading"><p className="brand-kicker">KNOWLEDGE HUB</p><h2>{compact?'News & updates':'News & updates'}</h2><p>Tax changes, compliance guidance and myKarSahayak announcements.</p></div>{compact&&<Link className="brand-secondary mb-6" to="/news">All updates →</Link>}</div>
+ {posts.length?<div className="brand-services">{posts.map(post=><article className="brand-service" key={post.id}><p className="brand-kicker">{post.category} · {new Date(post.start).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric'})}</p><h3>{post.title}</h3><p className="whitespace-pre-wrap">{post.body}</p>{post.source&&<a className="brand-arrow" href={post.source} target="_blank" rel="noopener noreferrer">Read source ↗</a>}</article>)}</div>:<div className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-slate-600">{!loaded?'Loading updates…':'No current published updates. Check back for new information.'} <Link className="underline font-semibold" to="/resources">Official tax resources</Link></div>}</div></section>
+}
