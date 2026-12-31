@@ -15,7 +15,7 @@ export default function Hero() {
           <div className="hero-mini"><div><b>01</b><span>Understand the law</span></div><div><b>02</b><span>Prepare with clarity</span></div><div><b>03</b><span>Stay organised</span></div></div>
         </div>
         <div className="brand-art brand-enter">
-          <img className="brand-adviser" src="/mykarsahayak-circular-hero.png" alt="myKarSahayak circular tax and compliance artwork" width="640" height="640" fetchPriority="high"/>
+          <img className="brand-adviser" src="/mykarsahayak-circular-hero.png" alt="myKarSahayak circular tax and compliance artwork" width="1254" height="1254" fetchPriority="high"/>
         </div>
       </div>
     </section>

@@ -42,3 +42,5 @@
 .brand-transition .brand-year-card .brand-current{color:#17613d!important}
 .brand-transition .brand-year-card strong{color:#09254a}
 .brand-transition .brand-year-card .brand-arrow{color:#125c36}
+
+.service-nav{background:#f7fafb;padding:8px 0;border-bottom:1px solid #dce6e9}.service-nav .service-nav-inner{width:fit-content;max-width:calc(100% - 24px);margin-inline:auto;padding:5px 9px;gap:5px;border:1px solid #d7e1e8;border-radius:999px;background:rgba(235,241,245,.86);justify-content:center}.service-nav a{border-radius:999px;padding:9px 15px}.service-nav a.selected{background:#103d4e;box-shadow:0 2px 8px #163e5028}.service-nav a:focus-visible{outline:2px solid #17613d;outline-offset:2px}@media(max-width:760px){.service-nav .service-nav-inner{max-width:calc(100% - 16px);justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.service-nav a{flex-shrink:0;padding:8px 12px}}

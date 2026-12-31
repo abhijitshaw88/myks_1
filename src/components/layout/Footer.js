@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-8">
           {/* Company Info */}
           <div>
-            <Link to="/" className="footer-brand" aria-label="myKarSahayak homepage"><img src="/mykarsahayak-wordmark.png" alt="myKarSahayak" width="210" height="46" loading="lazy" /></Link>
+            <Link to="/" className="footer-brand" aria-label="myKarSahayak homepage"><img className="footer-brand-emblem" src="/mykarsahayak-wordmark.png" alt="myKarSahayak" width="245" height="54" loading="lazy" /><img className="footer-brand-wordmark" src="/mykarsahayak-wordmark.png" alt="" aria-hidden="true" width="245" height="54" loading="lazy" /></Link>
             <p className="text-gray-400 mb-4">
               Your trusted partner for tax and compliance services. We help businesses and individuals navigate the complex regulatory landscape.
             </p>

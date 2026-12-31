@@ -5,6 +5,7 @@ import NewYearGreeting from '../NewYearGreeting';
 import Features from './Features';
 import FAQ from '../faq/FAQ';
 import News from '../content/News';
+import TaxCalendar from './TaxCalendar';
 import {guides} from '../knowledge/knowledgeData';
 import MyKarBookReference from './MyKarBookReference';
 import './landing.css';
@@ -21,6 +22,7 @@ export default function Home() {
     <section className="brand-section"><div className="brand-wrap grid md:grid-cols-[1.25fr_1fr] gap-6 items-center"><div className="brand-section-heading mb-0"><p className="brand-kicker">FREE TAX TOOLS</p><h2>Compare before you decide.</h2><p>Estimate individual old and new regime tax for the applicable year. Find the relevant official forms and guidance in one place.</p><div className="brand-actions"><Link className="brand-primary" to="/tax-calculator">Tax calculator →</Link><Link className="brand-secondary" to="/resources">Official resources</Link></div></div><div className="brand-year-card bg-slate-50"><span className="brand-year-pill">TAX CALCULATOR</span><strong>Income → Deductions → Tax</strong><div className="brand-divider"/><span className="brand-year-pill brand-current">COMPARE</span><strong>Old vs New regime</strong><span>Year-aware estimate · ordinary-rate individual income</span></div></div></section>
     <section className="brand-section service-zone"><div className="brand-wrap"><div className="brand-section-heading"><p className="brand-kicker">TAX KNOWLEDGE CENTRE</p><h2>Understand the rules before you file.</h2><p>Explore {guides.length} practical guides with {guides.reduce((n,g)=>n+g.rows.length,0)} reference entries, government links and period-specific explanations, from ITR applicability to GST filing dates.</p></div><div className="brand-services">{guides.map((g,i)=><Link key={g.id} to={'/resources?guide='+g.id} className="brand-service color-card"><div className="service-card-number">{String(i+1).padStart(2,'0')}</div><h3>{g.label}</h3><p>{g.title}</p><span className="brand-arrow">Read guide →</span></Link>)}</div></div></section>
     <MyKarBookReference/>
+    <TaxCalendar/>
     <News compact/>
     <section className="brand-section"><div className="brand-wrap"><div className="brand-section-heading"><p className="brand-kicker">HOW IT WORKS</p><h2>Three clear steps.</h2></div><div className="brand-steps">{[['01','Discuss','Tell us your filing or compliance requirements.'],['02','Review','Confirm documents, scope, applicable law and fees.'],['03','Proceed','Approve the prepared work and keep your records organised.']].map(([n,t,d])=><div key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></div>)}</div></div></section>
     <FAQ/>

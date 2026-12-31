@@ -2,13 +2,13 @@
 .site-header{isolation:isolate;color:#122542;background:transparent;border-bottom:1px solid rgba(15,45,71,.12);box-shadow:0 5px 24px rgba(9,37,74,.07)}
 .site-header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(250,253,252,.97);pointer-events:none}
 @supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){.site-header::before{background:rgba(248,252,250,.84);-webkit-backdrop-filter:blur(16px) saturate(145%);backdrop-filter:blur(16px) saturate(145%)}}
-.site-desktop-nav{gap:clamp(12px,1.35vw,24px)}
-.site-desktop-nav>a,.site-desktop-nav>div>button{color:#31435a;border-radius:8px;padding:8px 3px;text-decoration:none;transition:color .18s ease,background-color .18s ease}
+.site-desktop-nav{gap:clamp(8px,1.05vw,18px);padding:5px 13px;border:1px solid #d7e1e8;border-radius:999px;background:rgba(234,240,244,.7);box-shadow:0 1px 2px #09254a05;white-space:nowrap}.site-header>.container{max-width:1380px}
+.site-desktop-nav>a,.site-desktop-nav>div>button{color:#31435a;border-radius:8px;padding:8px 6px;text-decoration:none;transition:color .18s ease,background-color .18s ease}
 .site-desktop-nav>a:hover,.site-desktop-nav>div>button:hover{color:#17613d}
 .site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid #17613d;outline-offset:4px}
-.footer-brand{display:inline-flex;align-items:center;max-width:100%;margin-bottom:18px;padding:9px 13px;background:#f5faf8;border:1px solid #e3eeea;border-radius:12px}
-.footer-brand img{width:min(210px,100%);height:auto;object-fit:contain}
+.footer-brand{display:block;position:relative;width:min(245px,100%);aspect-ratio:700/154;margin-bottom:18px;background:none;border:0;padding:0}
+.footer-brand img{display:block;width:100%;height:100%;object-fit:contain}.footer-brand-emblem{clip-path:inset(0 77% 0 0);filter:drop-shadow(0 0 1px #ffffff90) drop-shadow(0 0 2px #ffffff35)}.footer-brand-wordmark{position:absolute;inset:0;clip-path:inset(0 0 0 23%);filter:brightness(0) invert(1)}
 .footer-brand:focus-visible{outline:2px solid #ffad55;outline-offset:4px}
 @media(max-width:500px){.site-header{box-shadow:0 3px 14px rgba(9,37,74,.06)}}
 @media(prefers-reduced-motion:reduce){.site-desktop-nav>a,.site-desktop-nav>div>button{transition:none}}
-.site-desktop-nav>a[aria-current=page],.site-desktop-nav>div>button[data-section-active=true]{color:#17613d;font-weight:650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.site-desktop-nav>a[aria-current=page],.site-desktop-nav>div>button[data-section-active=true]{color:#17613d;font-weight:650;background:#dbece4;text-decoration:none}
