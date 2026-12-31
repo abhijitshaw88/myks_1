@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { WHATSAPP_NUMBER, WHATSAPP_ENQUIRY_URL, MYKARBOOK_URL } from '../../config/brand';
 
 const Footer = () => {
   return (
@@ -8,7 +9,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-8">
           {/* Company Info */}
           <div>
-            <h3 className="text-xl font-bold mb-4">MyKS</h3>
+            <div className="flex items-center gap-3 mb-4"><img src="/mykarsahayak-icon-192.png" alt="" width="48" height="48" className="rounded-lg" loading="lazy" /><h3 className="text-xl font-bold">myKarSahayak</h3></div>
             <p className="text-gray-400 mb-4">
               Your trusted partner for tax and compliance services. We help businesses and individuals navigate the complex regulatory landscape.
             </p>
@@ -32,6 +33,7 @@ const Footer = () => {
                 </svg>
                 033 3595 6974
               </p>
+              <a href={WHATSAPP_ENQUIRY_URL} target="_blank" rel="noopener noreferrer" className="block text-green-300 hover:underline">WhatsApp: {WHATSAPP_NUMBER}</a>
             </div>
           </div>
 
@@ -59,6 +61,9 @@ const Footer = () => {
               </li>
               <li>
                 <Link to="/contact" className="text-gray-400 hover:text-white transition">Contact Us</Link>
+              </li>
+              <li>
+                <a href={MYKARBOOK_URL} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition">myKarBook</a>
               </li>
             </ul>
           </div>
@@ -182,7 +187,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
-          <p>&copy; {new Date().getFullYear()} MyKS. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} myKarSahayak. All rights reserved.</p>
         </div>
       </div>
     </footer>

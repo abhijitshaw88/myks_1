@@ -14,6 +14,7 @@ import Contact from './components/contact/Contact';
 import Resources from './components/Resources';
 import TaxCalculator from './components/TaxCalculator';
 import NotFound from './components/NotFound';
+import { WHATSAPP_ENQUIRY_URL } from './config/brand';
 
 // Custom hook to scroll to top on route change
 function ScrollToTop() {
@@ -33,7 +34,7 @@ function App() {
       {/* WhatsApp Floating Button */}
       <div className="fixed bottom-6 right-6 z-50 flex items-center whatsapp" title="WhatsApp us">
         <a
-          href="https://wa.me/917605843136?text=Hello, I would like to know more about myKarSahayak services. https://myks.co.in Please share some more details."
+          href={WHATSAPP_ENQUIRY_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-center bg-[#25d366] hover:bg-[#1ebe57] rounded-full shadow-lg transition p-1"

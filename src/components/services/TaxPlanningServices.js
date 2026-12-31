@@ -106,7 +106,7 @@ const TaxPlanningServices = () => {
 
         {/* What You Get Section */}
         <div className="mb-16">
-          <h3 className="text-2xl font-bold text-gray-800 mb-8 text-center">🎯 What You Get with myks Tax Planning</h3>
+          <h3 className="text-2xl font-bold text-gray-800 mb-8 text-center">🎯 What You Get with myKarSahayak Tax Planning</h3>
           <div className="grid md:grid-cols-2 gap-8">
             {taxPlanningFeatures.map((feature, index) => (
               <div key={index} className="bg-white rounded-xl shadow-lg p-8 border border-gray-100 hover:shadow-xl transition-all duration-300">

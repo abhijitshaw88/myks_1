@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { env } from '../../config/env';
+import { WHATSAPP_NUMBER, WHATSAPP_ENQUIRY_URL } from '../../config/brand';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -219,11 +220,16 @@ const Contact = () => {
 
             {/* Contact Information */}
             <div className="mt-12 pt-8 border-t border-gray-200">
-              <div className="grid md:grid-cols-3 gap-6 text-center">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
                 <div>
                   <div className="text-blue-600 text-2xl mb-2">📞</div>
                   <h3 className="font-semibold text-gray-800 mb-2">Phone</h3>
                   <p className="text-gray-600">033 3595 6974</p>
+                </div>
+                <div>
+                  <div aria-hidden="true" className="text-green-700 text-2xl mb-2">💬</div>
+                  <h3 className="font-semibold text-gray-800 mb-2">WhatsApp</h3>
+                  <a href={WHATSAPP_ENQUIRY_URL} target="_blank" rel="noopener noreferrer" className="text-green-700 font-medium hover:underline">{WHATSAPP_NUMBER}</a>
                 </div>
                 <div>
                   <div className="text-blue-600 text-2xl mb-2">📧</div>

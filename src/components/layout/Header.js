@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import MyksLogo from '../../assets/myks-logo.png';
+import InstallAppButton from './InstallAppButton';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -42,15 +42,13 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm transition-colors duration-300">
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center">
-            <div className="p-2 rounded-lg mr-3">
-              <img src={MyksLogo} alt="Myks Logo" className="h-8 w-auto" />
-            </div>
-            <Link to="/" className="text-xl font-bold text-gray-800">myKar<span className="text-blue-600">Sahayak</span></Link>
-          </div>
-          <nav className="hidden md:flex space-x-8 items-center">
+      <div className="container mx-auto px-2 sm:px-6 py-3">
+        <div className="flex items-center justify-between gap-2">
+          <Link to="/" className="flex items-center gap-2 shrink-0 text-sm sm:text-xl font-bold text-[#09254a]" aria-label="myKarSahayak home">
+            <img src="/mykarsahayak-icon-192.png" alt="" width="44" height="44" className="h-8 w-8 sm:h-11 sm:w-11 object-contain" />
+            <span>myKar<span className="text-green-700">Sahayak</span></span>
+          </Link>
+          <nav className="hidden xl:flex gap-5 items-center text-sm">
             <Link to="/" className="text-blue-600 font-medium hover:underline underline-offset-4 transition">Home</Link>
             <div className="relative">
               <button type="button" ref={buttonRef} onClick={() => setIsServicesOpen(open => !open)} onKeyDown={(event) => { if (event.key === "Escape") setIsServicesOpen(false); }} aria-expanded={isServicesOpen} aria-controls="desktop-services-menu" className="text-gray-600 hover:text-blue-600 font-medium transition flex items-center">
@@ -79,8 +77,10 @@ const Header = () => {
               Corporate tie-up
             </Link>
           </nav>
+          <div className="flex items-center gap-2 shrink-0">
+          <InstallAppButton />
           <button 
-            className="md:hidden focus:outline-none"
+            className="xl:hidden focus:outline-none"
             onClick={toggleMenu}
             aria-label="Toggle menu" aria-expanded={isMenuOpen} aria-controls="mobile-navigation"
           >
@@ -92,11 +92,12 @@ const Header = () => {
               )}
             </svg>
           </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div id="mobile-navigation" className="md:hidden fixed inset-0 z-40 flex justify-end">
+          <div id="mobile-navigation" className="xl:hidden fixed inset-0 z-40 flex justify-end">
             <div className="absolute inset-0 bg-black bg-opacity-20 backdrop-blur-sm transition-opacity animate-fade-in" onClick={toggleMenu}></div>
             <div className="relative mt-0 bg-white rounded-l-2xl shadow-2xl p-6 w-4/5 max-w-xs h-full overflow-y-auto animate-slide-in-right flex flex-col">
               <nav className="flex flex-col space-y-4">

@@ -86,7 +86,7 @@ const NoticeServices = () => {
           <h2 className="text-2xl font-semibold text-gray-700 mb-6">Expert Assistance for All Types of Tax & Compliance Notices</h2>
           <p className="text-gray-600 max-w-4xl mx-auto text-lg leading-relaxed">
             Receiving a notice from the Income Tax Department, GST authorities, or any other regulatory body can be overwhelming. 
-            At MyKS – myKarSahayak, we provide end-to-end support to help you understand, respond, and resolve tax and 
+            At myKarSahayak, we provide end-to-end support to help you understand, respond, and resolve tax and
             compliance-related notices professionally and efficiently.
           </p>
         </div>

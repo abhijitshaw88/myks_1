@@ -24,3 +24,10 @@ One local improvement at a time, targeted tests and local browser checks. Never 
 ## Verified local baseline
 - Production build succeeded (171.1 kB main JS gzip, 7.52 kB main CSS gzip). Existing TaxCalculator hook dependency warning remains; browser data is stale.
 - Header targeted tests: 3/3 passed. In the actual local production build, desktop Services → Tax Planning and mobile 390px Services → GST both navigated correctly and closed the menu. Home page HTTP 200; preview bound to loopback only, no live calls or inquiry submission.
+
+## Owner-directed branding pass
+- Full brand myKarSahayak in visible copy, page titles, footer, structured data, application manifest and icon metadata; preserved myks.co.in domain, existing email, landline and WhatsApp Channel URL. Direct WhatsApp changed to +91 79807 19723 in floating action, contact and footer. No test message sent.
+- Used original supplied myks new logo.png and myKarBook - HD Profile Logo.png with resized web assets; app icons 192x192, 512x512 checked. Product reference section and footer link open https://invoices.myks.co.in/.
+- Install App uses native beforeinstallprompt if browser offers it, and shows manual installation steps on other browsers. No offline-data caching, separate native app or store listing. Actual OS install not performed; event flow mocked and embedded-browser fallback tested.
+- 8/8 unit tests passed; local production build succeeded (172.51 kB main JS gzip, 8.07 kB CSS). Existing TaxCalculator warning remains. At 1440px and 390px header fit, both logos loaded, all three WhatsApp direct links matched the new number, and local home product link verified. Source search and built metadata: no old display name or WhatsApp number; domain/email unchanged.
+- Remaining: tax calculator and official date audit, approved legal/policy pages, contact API reliability, verified reviews and service pricing, accessible mobile layout, route-specific SEO, cross-brand social promotion. No live changes.

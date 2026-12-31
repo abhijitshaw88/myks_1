@@ -4,7 +4,7 @@ import { ServiceSelector } from './TDSServices';
 
 const ITRServices = () => {
   const seoData = {
-    title: 'ITR Filing Services | Income Tax Return Filing | MyKS',
+    title: 'ITR Filing Services | Income Tax Return Filing | myKarSahayak',
     description: 'Professional ITR filing services in India. Expert income tax return filing for individuals and businesses. Get your ITR filed accurately and on time. Starting from ₹799.',
     keywords: 'ITR filing, income tax return filing, ITR filing online, ITR filing services, income tax return, ITR filing India, ITR filing 2024, ITR filing deadline, ITR filing cost, ITR filing process',
     url: 'https://myks.co.in/services/itr',
@@ -15,7 +15,7 @@ const ITRServices = () => {
       "description": "Professional Income Tax Return filing for individuals and businesses in India",
       "provider": {
         "@type": "Organization",
-        "name": "MyKS - myKarSahayak"
+        "name": "myKarSahayak"
       },
       "areaServed": "India",
       "hasOfferCatalog": {

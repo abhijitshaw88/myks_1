@@ -5,22 +5,23 @@ import Features from './Features';
 import Testimonials from './Testimonials';
 import FAQ from '../faq/FAQ';
 import Contact from '../contact/Contact';
+import MyKarBookReference from './MyKarBookReference';
 
 const Home = () => {
   const seoData = {
-    title: 'MyKS - Professional Tax Filing Services | ITR, GST, TDS Filing in India',
+    title: 'myKarSahayak - Professional Tax Filing Services | ITR, GST, TDS Filing in India',
     description: 'Professional tax filing services in India. Expert ITR filing, GST registration & filing, TDS compliance, tax planning & notice handling. Get your taxes filed accurately by certified professionals.',
     keywords: 'tax filing, ITR filing, GST filing, income tax return, GST registration, TDS filing, tax planning, tax consultant, CA services, tax compliance, online tax filing, e-filing, tax return filing, GST return, TDS return, tax services India',
     url: 'https://myks.co.in',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "MyKS - Professional Tax Filing Services",
+      "name": "myKarSahayak - Professional Tax Filing Services",
       "description": "Professional tax filing services in India. Expert ITR filing, GST registration & filing, TDS compliance, tax planning & notice handling.",
       "url": "https://myks.co.in",
       "mainEntity": {
         "@type": "AccountingService",
-        "name": "MyKS - myKarSahayak",
+        "name": "myKarSahayak",
         "description": "Professional tax filing services in India",
         "serviceType": [
           "Income Tax Return Filing",
@@ -37,6 +38,7 @@ const Home = () => {
       <SEO {...seoData} />
       <Hero />
       <Features />
+      <MyKarBookReference />
       <Testimonials />
       <FAQ />
       <Contact />

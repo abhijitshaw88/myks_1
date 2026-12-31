@@ -4,7 +4,7 @@ import { ServiceSelector } from './TDSServices';
 
 const GSTServices = () => {
   const seoData = {
-    title: 'GST Services | GST Registration & Filing | MyKS',
+    title: 'GST Services | GST Registration & Filing | myKarSahayak',
     description: 'Professional GST services in India. GST registration, GST return filing, GST compliance services. Expert GST consultants for businesses. Starting from ₹999.',
     keywords: 'GST services, GST registration, GST filing, GST return, GST compliance, GST consultant, GST registration online, GST return filing, GST services India, GST registration cost, GST filing services',
     url: 'https://myks.co.in/services/gst',
@@ -15,7 +15,7 @@ const GSTServices = () => {
       "description": "Professional GST registration, filing, and compliance services in India",
       "provider": {
         "@type": "Organization",
-        "name": "MyKS - myKarSahayak"
+        "name": "myKarSahayak"
       },
       "areaServed": "India",
       "hasOfferCatalog": {
