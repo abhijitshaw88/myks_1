@@ -6,6 +6,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));const date=delta=>new Date(Date.
  for(let i=0;i<40;i++){try{await request('public');break;}catch{await wait(100);}}
  assert.equal((await request('public')).data.items.length,0);
  assert.equal((await request('admin')).status,401);
+ assert.equal((await request('status')).data.enrollmentAvailable,true);
  const fixture=JSON.parse(fs.readFileSync(path.join(directory,'content.json'))),setup=fs.readFileSync(path.join(directory,'owner-setup.txt'),'utf8'),pair=setup.match(/Pairing code: (\w+)/)[1];
  const b=Buffer.alloc(8);b.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));const h=crypto.createHmac('sha1',Buffer.from(fixture.secret,'hex')).update(b).digest();const code=((h.readUInt32BE(h[h.length-1]&15)&0x7fffffff)%1000000).toString().padStart(6,'0');
  assert.equal((await request('verify','POST',{pair:'invalid',code})).status,401);
@@ -13,6 +14,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));const date=delta=>new Date(Date.
  assert.equal((await request('verify','POST',{pair,code})).status,200);
  assert.equal((await request('admin','GET',null,true)).status,200);
  assert.equal(fs.existsSync(path.join(directory,'owner-setup.txt')),false);
+ assert.equal((await request('status')).data.enrollmentAvailable,false);
+ assert.equal((await request('status','GET',null,true)).data.paired,true);
  assert.equal((await request('verify','POST',{pair,code},true)).status,401);
  const item={kind:'news',category:'Income Tax',title:'SYNTHETIC Only',body:'Local fixture',source:'https://www.incometax.gov.in/',start:date(-60000),end:date(60000),published:false};
  assert.equal((await request('admin','POST',item,false)).status,401);
@@ -36,6 +39,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));const date=delta=>new Date(Date.
  assert.equal((await request('admin','POST',{...deadline,id:draftDeadline.data.item.id,published:false},true)).status,200);
  assert.equal((await request('public')).data.items.some(i=>i.kind==='deadline'),false);
  assert.equal((await request('logout','POST',{},true)).status,200);assert.equal((await request('admin','GET',null,true)).status,401);
+ for(let i=0;i<4;i++)assert.equal((await request('verify','POST',{pair:'invalid',code:'bad'})).status,401);
+ assert.equal((await request('verify','POST',{pair:'invalid',code:'bad'})).status,429);
+ assert.ok((await request('status')).data.retryAfterSeconds>0);
  let r=await fetch(base+'/admin/content');assert.equal(r.headers.get('x-robots-tag'),'noindex,nofollow');
- console.log('PASS: 34 local content checks (authorization, device+TOTP, replay, CSRF, draft/publish, scheduled/expired, unsafe URL, banner expiry, logout, noindex).');
+ console.log('PASS: 43 local content checks (authorization, device+TOTP, replay, CSRF, draft/publish, scheduled/expired, unsafe URL, banner expiry, logout, noindex).');
  }finally{child.kill();await new Promise(r=>child.once('exit',r));if(path.dirname(directory)===os.tmpdir()&&path.basename(directory).startsWith('myks-content-synthetic-'))fs.rmSync(directory,{recursive:true,force:true});}})().catch(e=>{console.error(e.message);process.exitCode=1;});

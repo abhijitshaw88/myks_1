@@ -20,6 +20,7 @@ import TaxCalculator from './components/TaxCalculator';
 import NotFound from './components/NotFound';
 import HelpAssistant from './components/help/HelpAssistant';
 import { WHATSAPP_ENQUIRY_URL } from './config/brand';
+import './brandPolish.css';
 
 // Custom hook to scroll to top on route change
 function ScrollToTop() {
@@ -38,6 +39,7 @@ function App() {
   return (
     <div className="min-h-screen flex flex-col">
       <ScrollToTop />
+      <a className="ks-skip-link" href="#main-content">Skip to main content</a>
       {/* WhatsApp Floating Button */}
       <div className="fixed bottom-6 right-6 z-50 flex items-center whatsapp" title="WhatsApp us">
         <a
@@ -64,7 +66,7 @@ function App() {
       <HelpAssistant />
       <Header />
       <Announcement />
-      <main className="flex-grow">
+      <main id="main-content" className="flex-grow" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Navigate to='/services/itr' replace />} />

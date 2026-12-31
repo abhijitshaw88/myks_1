@@ -13,7 +13,7 @@ const equals=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length===b.lengt
 const base32=b=>{let bits=0,val=0,out='';for(const n of b){val=(val<<8)|n;bits+=8;while(bits>=5){out+='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'[(val>>>(bits-5))&31];bits-=5;}}if(bits)out+='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'[(val<<(5-bits))&31];return out;};
 let state;function persist(){const temp=dbFile+'.tmp';fs.writeFileSync(temp,JSON.stringify(state,null,2),{mode:0o600});fs.renameSync(temp,dbFile);}
 if(fs.existsSync(dbFile)){state=JSON.parse(fs.readFileSync(dbFile,'utf8'));}else{const pair=token(),secret=randomBytes(20);state={secret:secret.toString('hex'),pairHash:hash(pair),pairedHash:null,lastStep:-1,items:[],audit:[]};persist();fs.writeFileSync(setupFile,'LOCAL REVIEW ONLY. Keep this file private.\nPairing code: '+pair+'\nGoogle Authenticator time-based setup key: '+base32(secret)+'\nOpen '+origin+'/admin/content\nAfter pairing, use current authenticator code.\n',{mode:0o600,flag:'wx'});}
-const sessions=new Map(),attempts=[];
+const sessions=new Map(),attempts=Array.isArray(state.verifyAttempts)?state.verifyAttempts:[]; state.verifyAttempts=attempts; function cooldown(now=Date.now()){while(attempts.length&&attempts[0]<=now-300000)attempts.shift();return attempts.length>=5?Math.max(1,Math.ceil((attempts[0]+300000-now)/1000)):0;}
 function totp(step){const b=Buffer.alloc(8);b.writeBigUInt64BE(BigInt(step));const h=createHmac('sha1',Buffer.from(state.secret,'hex')).update(b).digest();const off=h[h.length-1]&15;return ((h.readUInt32BE(off)&0x7fffffff)%1000000).toString().padStart(6,'0');}
 function json(res,status,body,headers={}){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers});res.end(JSON.stringify(body));}
 function cookies(req){return Object.fromEntries((req.headers.cookie||'').split(';').map(v=>v.trim().split('=')).filter(v=>v.length===2));}
@@ -30,13 +30,13 @@ const server=http.createServer(async(req,res)=>{try{
  if(p.startsWith('/api/content/')){
   if(req.method==='POST'&&(req.headers.origin!==origin||!String(req.headers['content-type']).startsWith('application/json'))){ json(res,403,{error:'Same-origin request required.'}); return; }
   if(req.method==='GET'&&p==='/api/content/public'){json(res,200,{items:state.items.filter(i=>active(i)).sort((a,b)=>Date.parse(b.start)-Date.parse(a.start))});return;}
-  if(req.method==='GET'&&p==='/api/content/status'){json(res,200,{paired:Boolean(paired(req)),authenticated:auth(req)});return;}
+  if(req.method==='GET'&&p==='/api/content/status'){json(res,200,{paired:Boolean(paired(req)),authenticated:auth(req),enrollmentAvailable:!state.pairedHash&&Boolean(state.pairHash),retryAfterSeconds:cooldown()});return;}
   if(req.method==='POST'&&p==='/api/content/verify'){
-   const now=Date.now();while(attempts.length&&attempts[0]<now-300000)attempts.shift();if(attempts.length>=5){json(res,429,{error:'Too many attempts. Wait five minutes.'});return;}attempts.push(now);
+   const now=Date.now(),wait=cooldown(now);if(wait){json(res,429,{error:'Too many attempts. Wait before retrying.',retryAfterSeconds:wait},{'Retry-After':String(wait)});return;}attempts.push(now);persist();
    const v=await body(req),hasDevice=paired(req),canPair=!state.pairedHash&&typeof v.pair==='string'&&equals(hash(v.pair),state.pairHash);
    const current=Math.floor(now/30000),step=[current,current-1,current+1].find(n=>n>state.lastStep&&equals(totp(n),v.code));
    if((!hasDevice&&!canPair)||step===undefined){json(res,401,{error:'Verification failed or code already used. Check the current code.'});return;}
-   state.lastStep=step;const headers=[];if(canPair){const raw=token();state.pairedHash=hash(raw);state.pairHash=null;headers.push(cookie('myks_device',raw,30*86400));}
+   attempts.length=0;state.lastStep=step;const headers=[];if(canPair){const raw=token();state.pairedHash=hash(raw);state.pairHash=null;headers.push(cookie('myks_device',raw,30*86400));}
    const raw=token();sessions.clear();sessions.set(hash(raw),now+15*60000);headers.push(cookie('myks_session',raw,900));persist();if(canPair&&fs.existsSync(setupFile))fs.unlinkSync(setupFile);
    attempts.length=0;json(res,200,{ok:true},{'Set-Cookie':headers});return;
   }
