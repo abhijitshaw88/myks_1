@@ -18,6 +18,7 @@ import Contact from './components/contact/Contact';
 import Resources from './components/Resources';
 import TaxCalculator from './components/TaxCalculator';
 import NotFound from './components/NotFound';
+import HelpAssistant from './components/help/HelpAssistant';
 import { WHATSAPP_ENQUIRY_URL } from './config/brand';
 
 // Custom hook to scroll to top on route change
@@ -60,6 +61,7 @@ function App() {
           </svg>
         </a>
       </div>
+      <HelpAssistant />
       <Header />
       <Announcement />
       <main className="flex-grow">
